@@ -1,0 +1,2361 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>תכנון התנסות לכיתה • קהילת ויצמן</title>
+  <meta name="claude:search" content="אשף תכנון בחמישה שלבים למורות: בוחרים כיתה (א' עד ח') ושיעור, מיומנות של לומד עצמאי וקושי בכיתה, ומקבלים כרטיסיית עזר (פיגום) מוכנה לתלמידים. כניסה עם שם וקוד אישי בעיצוב כרטיס מורה, שמירה אוטומטית בענן וסנכרון בין מכשירים, ומסך בקרה מוגן בסיסמה שבו צוות ההובלה רואה את כל התכנונים עם נתונים לפי מיומנות וכיתה, רשימת מורות ותכנונים. ממשק בעברית בגווני סגול-כחול." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700&family=Rubik:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Heebo', 'sans-serif'],
+            display: ['Rubik', 'sans-serif'],
+          },
+          // טקסט רץ מוגדל: כל גודלי הטקסט הקטנים עלו בדרגה
+          fontSize: {
+            xs: ['0.875rem', { lineHeight: '1.45rem' }],
+            sm: ['1rem', { lineHeight: '1.65rem' }],
+            base: ['1.0625rem', { lineHeight: '1.8rem' }],
+            lg: ['1.1875rem', { lineHeight: '1.75rem' }],
+            xl: ['1.3125rem', { lineHeight: '1.85rem' }],
+            '2xl': ['1.625rem', { lineHeight: '2.1rem' }]
+          },
+          colors: {
+            canvas: '#F4F7FC',
+            surface: '#FFFFFF',
+            ink: '#1E293B',
+            muted: '#5B6B80',
+            line: '#E2E8F0',
+            brand: {
+              indigo: '#5E35B1',
+              royal: '#4F46E5',
+              blue: '#2563EB',
+              sky: '#38BDF8',
+              soft: '#EEF2FF',
+              border: '#C7D2FE'
+            }
+          },
+          boxShadow: {
+            floating: '0 10px 35px -5px rgba(30, 41, 59, 0.08), 0 4px 12px -2px rgba(30, 41, 59, 0.04)',
+            card: '0 4px 20px -2px rgba(37, 99, 235, 0.08)',
+            pill: '0 6px 18px -3px rgba(79, 70, 229, 0.35)'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root { color-scheme: light; }
+    * { min-width: 0; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      background-color: #F4F7FC;
+      color: #1E293B;
+      font-family: 'Heebo', sans-serif;
+      font-size: 17px;
+      line-height: 1.7;
+      overflow-x: clip;
+    }
+    h1, h2, h3, .font-display { font-family: 'Rubik', sans-serif; letter-spacing: -0.015em; text-wrap: balance; }
+
+    .hero-gradient { background: linear-gradient(125deg, #5E35B1 0%, #4F46E5 35%, #2563EB 72%, #38BDF8 100%); }
+    .pill-gradient { background: linear-gradient(95deg, #5E35B1 0%, #4F46E5 45%, #2563EB 100%); }
+    .pill-gradient:hover { background: linear-gradient(95deg, #512DA8 0%, #4338CA 45%, #1D4ED8 100%); }
+    .pill-gradient:disabled { opacity: .6; cursor: wait; }
+    .ref-card-graphite { background: linear-gradient(145deg, #334155 0%, #1E293B 55%, #0F172A 100%); }
+    .ref-card-indigo { background: linear-gradient(135deg, #6366F1 0%, #4F46E5 45%, #2563EB 100%); }
+    .ref-card-magenta { background: linear-gradient(135deg, #8B5CF6 0%, #EC4899 58%, #38BDF8 125%); }
+    .ref-card-teal { background: linear-gradient(135deg, #0F766E 0%, #0891B2 55%, #38BDF8 120%); }
+
+    .step-transition { animation: fadeSlideUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    @keyframes fadeSlideUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .spin { animation: spin 1s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) { .step-transition, .spin { animation: none; } }
+
+    button, a { -webkit-tap-highlight-color: transparent; }
+    button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid rgba(79, 70, 229, 0.45); outline-offset: 2px; }
+    input, textarea { font-size: 16px; }
+
+    /* חיווי שמירה */
+    .sync-dot { width: 8px; height: 8px; border-radius: 999px; flex: none; background: #CBD5E1; }
+    .sync-pending .sync-dot { background: #FBBF24; }
+    .sync-saving .sync-dot { background: #38BDF8; animation: pulse 1s ease-in-out infinite; }
+    .sync-saved .sync-dot { background: #34D399; }
+    .sync-error .sync-dot { background: #F87171; }
+    .sync-local .sync-dot { background: #FDE68A; }
+    @keyframes pulse { 50% { opacity: .35; } }
+
+    /* מודאלים: גיליון תחתון בנייד */
+    .modal-panel { max-height: 92vh; }
+    @media (max-width: 639px) {
+      .modal-wrap { align-items: flex-end; padding: 0; }
+      .modal-panel { border-radius: 24px 24px 0 0; max-height: 90vh; }
+    }
+
+    /* ===== Gradient Card UI (ראו design-skill/gradient-card-ui) ===== */
+    .gc-card-object { position: relative; aspect-ratio: 1.586; width: min(100%, 340px); border-radius: 22px; padding: 20px 22px; color: #fff; background: linear-gradient(125deg, #5E35B1 0%, #4F46E5 35%, #2563EB 72%, #38BDF8 100%); box-shadow: 0 24px 48px -16px rgba(49, 46, 129, .55), 0 8px 16px -8px rgba(15, 23, 42, .35); overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; isolation: isolate; box-sizing: border-box; }
+    .gc-card-object::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, .22) 45%, transparent 60%); background-size: 250% 100%; background-position: 120% 0; animation: gc-sheen 2.4s cubic-bezier(.22, 1, .36, 1) .3s 1 both; }
+    .gc-card-object::after { content: ''; position: absolute; z-index: -1; width: 70%; aspect-ratio: 1; border-radius: 50%; inset-inline-start: -18%; bottom: -55%; background: rgba(255, 255, 255, .10); }
+    .gc-chip-metal { width: 44px; height: 32px; border-radius: 8px; background: linear-gradient(135deg, #FDE68A, #F59E0B 55%, #FCD34D); box-shadow: inset 0 0 0 1px rgba(120, 53, 15, .25); position: relative; flex: none; }
+    .gc-chip-metal::after { content: ''; position: absolute; inset: 8px 10px; border: 1.5px solid rgba(120, 53, 15, .35); border-radius: 4px; }
+    .gc-emboss { font-family: 'Rubik', sans-serif; font-weight: 600; font-size: clamp(19px, 5vw, 23px); letter-spacing: .02em; text-shadow: 0 1px 0 rgba(0, 0, 0, .18); line-height: 1.25; overflow-wrap: anywhere; }
+    .gc-card-label { font-size: 12.5px; opacity: .85; }
+    @keyframes gc-sheen { to { background-position: -120% 0; } }
+    .gc-stage { background: radial-gradient(120% 140% at 85% 0%, #3730A3 0%, #1E1B4B 45%, #0F172A 100%); color: #fff; }
+    .gc-badge { width: 46px; height: 46px; border-radius: 50%; display: inline-grid; place-items: center; flex: none; color: #fff; background: linear-gradient(135deg, #6366F1 0%, #4F46E5 45%, #2563EB 100%); box-shadow: 0 6px 18px -3px rgba(79, 70, 229, .35); }
+    .gc-badge.is-teal { background: linear-gradient(135deg, #0F766E 0%, #0891B2 55%, #38BDF8 120%); box-shadow: 0 6px 18px -3px rgba(8, 145, 178, .35); }
+    .gc-badge.is-magenta { background: linear-gradient(135deg, #8B5CF6 0%, #EC4899 58%, #38BDF8 125%); box-shadow: 0 6px 18px -3px rgba(236, 72, 153, .3); }
+    .gc-badge.is-soft { background: #EEF2FF; color: #4F46E5; box-shadow: none; }
+    .gc-stat-num { font: 700 clamp(26px, 4vw, 34px)/1 'Rubik', sans-serif; font-variant-numeric: tabular-nums; }
+    .gc-bar { display: grid; grid-template-columns: minmax(80px, 9.5em) minmax(0, 1fr) 3.5ch; gap: 10px; align-items: center; font-size: 15px; }
+    .gc-bar-track { height: 12px; border-radius: 999px; background: #EEF2FF; overflow: hidden; }
+    .gc-bar-fill { height: 100%; border-radius: inherit; background: linear-gradient(95deg, #5E35B1 0%, #4F46E5 45%, #2563EB 100%); }
+    .gc-bar-val { text-align: end; font-variant-numeric: tabular-nums; font-weight: 600; }
+    .gc-donut { --a: 50; width: 132px; aspect-ratio: 1; border-radius: 50%; flex: none; display: grid; place-items: center; background: conic-gradient(#4F46E5 0 calc(var(--a) * 1%), #38BDF8 0 100%); }
+    .gc-donut.is-empty { background: #E2E8F0; }
+    .gc-donut::after { content: attr(data-total); width: 64%; aspect-ratio: 1; border-radius: 50%; background: #fff; display: grid; place-items: center; font: 700 26px/1 'Rubik', sans-serif; color: #1E293B; }
+    @media (prefers-reduced-motion: reduce) { .gc-card-object::before { animation: none; } }
+
+    /* טבלה שהופכת לכרטיסים בנייד */
+    .scroll { overflow-x: auto; }
+    @media (max-width: 640px) {
+      .stack thead { display: none; }
+      .stack tr { display: grid; padding-block: 10px; border-bottom: 1px solid #E2E8F0; }
+      .stack td { display: flow-root; border: 0 !important; padding: 3px 0 !important; padding-inline-start: 7.5em !important; text-align: start !important; }
+      .stack td::before { content: attr(data-l); float: inline-start; width: 7em; margin-inline-start: -7.5em; color: #5B6B80; font-size: 13px; }
+      .stack td:empty { display: none; }
+    }
+
+    @media print {
+      body { background: #FFFFFF !important; }
+      .no-print { display: none !important; }
+      .print-card { border: 1.5px solid #1E293B !important; box-shadow: none !important; background: #FFFFFF !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col pb-8">
+
+  <!-- Demo banner (local only) -->
+  <div id="demo-banner" class="hidden no-print bg-amber-100 border-b border-amber-300 text-amber-950">
+    <div class="max-w-[920px] mx-auto px-4 py-2.5 flex items-start sm:items-center gap-2.5 text-sm">
+      <i data-lucide="triangle-alert" class="w-5 h-5 text-amber-600 shrink-0 mt-0.5 sm:mt-0"></i>
+      <p><strong>מצב הדגמה:</strong> <span id="demo-banner-text">אין חיבור לענן, ולכן התכנונים נשמרים רק בדפדפן הזה.</span></p>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] hidden transition-all duration-300 opacity-0 no-print w-[92%] max-w-md" role="status" aria-live="polite">
+    <div class="bg-ink text-white px-5 py-3 rounded-full shadow-xl flex items-center justify-center gap-2.5 text-sm font-medium text-center">
+      <i data-lucide="check-circle-2" class="w-4 h-4 text-sky-400 shrink-0"></i>
+      <span id="toast-message">הפעולה בוצעה בהצלחה</span>
+    </div>
+  </div>
+
+  <!-- Hero Gradient Banner -->
+  <header class="hero-gradient relative overflow-hidden pt-5 pb-14 sm:pt-6 sm:pb-16 px-4 sm:px-6 rounded-b-[28px] sm:rounded-b-[32px] shadow-card no-print">
+    <div class="absolute -top-16 -left-16 w-64 h-64 rounded-full bg-white/10 blur-2xl pointer-events-none"></div>
+    <div class="absolute -bottom-20 right-10 w-72 h-72 rounded-full bg-sky-300/20 blur-2xl pointer-events-none"></div>
+
+    <div class="max-w-[920px] mx-auto relative z-10 flex flex-wrap items-center justify-between gap-x-3 gap-y-3">
+      <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-2xl bg-white/15 backdrop-blur-md border border-white/25 flex items-center justify-center text-white shadow-sm shrink-0">
+          <i data-lucide="compass" class="w-5 h-5"></i>
+        </div>
+        <div class="min-w-0">
+          <span class="text-[13px] font-medium text-sky-100 block truncate">קהילת ויצמן • פיתוח מיומנויות לומד עצמאי</span>
+          <h1 class="text-white text-lg sm:text-2xl font-bold leading-tight truncate">תכנון התנסות לכיתה</h1>
+        </div>
+      </div>
+
+      <!-- Teacher Badge, Sync Status & Saved Plans -->
+      <div id="topbar-actions" class="hidden w-full sm:w-auto flex-wrap items-center justify-between sm:justify-end gap-2">
+        <div id="sync-status" class="sync-local flex items-center gap-2 bg-white/12 text-white/95 border border-white/20 px-3 py-1.5 rounded-full text-[13px] font-medium" role="status" aria-live="polite" title="מצב שמירה">
+          <span class="sync-dot"></span>
+          <span id="sync-text">מתחבר…</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" id="community-btn" onclick="openAdminEntry()" title="מסך בקרה" class="hidden bg-white/15 hover:bg-white/25 text-white border border-white/25 px-3 py-2 rounded-full text-[13px] font-medium items-center gap-1.5 transition cursor-pointer">
+            <i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0"></i>
+            <span class="hidden sm:inline">מסך בקרה</span>
+          </button>
+          <button type="button" onclick="openNotebookModal()" class="bg-white/15 hover:bg-white/25 backdrop-blur-md text-white border border-white/25 px-3.5 py-2 rounded-full text-sm font-medium flex items-center gap-2 transition cursor-pointer">
+            <i data-lucide="bookmark" class="w-4 h-4 shrink-0"></i>
+            <span class="truncate max-w-[170px] sm:max-w-[260px]">התכנונים שלי<span class="hidden sm:inline font-normal text-white/75"> · <span id="topbar-teacher-name"></span></span></span>
+            <span id="notebook-badge" class="bg-sky-300 text-slate-900 text-[12px] font-bold px-2 py-0.5 rounded-full shrink-0">0</span>
+          </button>
+          <button type="button" onclick="switchTeacher()" title="החלפת משתמשת" aria-label="החלפת משתמשת" class="bg-white/10 hover:bg-white/20 text-white/90 border border-white/20 w-10 h-10 flex items-center justify-center rounded-full transition cursor-pointer shrink-0">
+            <i data-lucide="log-out" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Single-Focus Container -->
+  <main class="max-w-[920px] w-full mx-auto px-3 sm:px-6 -mt-9 sm:-mt-10 relative z-20 flex-1">
+
+    <!-- ==================== LOGIN SCREEN ==================== -->
+    <section id="login-screen" class="bg-surface rounded-[24px] sm:rounded-[28px] shadow-floating border border-line/80 p-5 sm:p-10 step-transition">
+      <div class="max-w-[640px]">
+        <div>
+          <div class="inline-flex items-center gap-2 bg-brand-soft text-brand-indigo px-3.5 py-1 rounded-full text-[13px] font-semibold mb-4">
+            <i data-lucide="sparkles" class="w-4 h-4 shrink-0"></i>
+            <span>הופכים מיומנות לומד עצמאי לעשייה בכיתה</span>
+          </div>
+          <h2 class="text-2xl sm:text-[30px] font-bold text-ink mb-3 leading-snug">תכנון התנסות לכיתה</h2>
+          <p class="text-muted text-base sm:text-lg mb-5 leading-relaxed">
+            בחרי שיעור מתוך תוכנית הלימודים שלך, שלבי בו מיומנות של לומד עצמאי וצרי כלי עזר שיסייע לתלמידים לתרגל את המיומנות ולפתח עצמאות בלמידה.
+          </p>
+
+          <form id="login-form" onsubmit="handleLogin(event)" class="space-y-3" novalidate>
+            <div>
+              <label for="teacher-name-input" class="block text-sm font-semibold text-ink mb-1.5">שם מלא</label>
+              <input id="teacher-name-input" type="text" required autocomplete="name" oninput="hideLoginError()"
+                placeholder="למשל: דנה כהן"
+                class="w-full px-5 py-3.5 rounded-full border border-line bg-slate-50/70 focus:bg-white focus:border-brand-royal focus:ring-4 focus:ring-brand-royal/10 outline-none text-base transition" />
+            </div>
+            <div id="code-field">
+              <label for="teacher-code-input" class="block text-sm font-semibold text-ink mb-1.5">קוד אישי</label>
+              <input id="teacher-code-input" type="password" autocomplete="current-password" inputmode="text" oninput="hideLoginError()"
+                placeholder="לפחות 4 תווים"
+                class="w-full px-5 py-3.5 rounded-full border border-line bg-slate-50/70 focus:bg-white focus:border-brand-royal focus:ring-4 focus:ring-brand-royal/10 outline-none text-base transition" />
+              <p class="text-[13px] text-muted mt-1.5 leading-relaxed">בכניסה הראשונה את בוחרת קוד, למשל 4 הספרות האחרונות של הטלפון. בכל כניסה נכנסים עם השם ועם הקוד הזה.</p>
+            </div>
+            <p id="login-error" class="hidden text-sm text-rose-800 bg-rose-50 border border-rose-200 rounded-2xl px-4 py-2.5" role="alert"></p>
+            <button type="submit" id="login-btn" class="w-full sm:w-auto pill-gradient text-white font-semibold px-7 py-3.5 rounded-full shadow-pill flex items-center justify-center gap-2 text-base transition cursor-pointer">
+              <span id="login-btn-text">כניסה והתחלת תכנון</span>
+              <i data-lucide="arrow-left" class="w-4 h-4"></i>
+            </button>
+          </form>
+          <div class="flex flex-wrap items-center justify-between gap-2 mt-4">
+            <p id="login-storage-note" class="text-[13px] text-muted">מתחבר לענן…</p>
+            <button type="button" id="admin-entry-btn" onclick="openAdminEntry()" class="hidden text-sm font-semibold text-brand-royal hover:underline items-center gap-1.5 cursor-pointer py-2">
+              <i data-lucide="shield-check" class="w-4 h-4"></i><span>כניסת צוות ההובלה</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== WIZARD WORKSPACE ==================== -->
+    <section id="wizard-screen" class="hidden">
+
+      <!-- Numbered Progress Stepper -->
+      <nav aria-label="שלבי התכנון" class="bg-surface rounded-[22px] sm:rounded-full shadow-card border border-line/80 px-2 sm:px-5 py-2.5 sm:py-3 mb-4 sm:mb-6 no-print">
+        <div class="flex items-start justify-between max-w-[680px] mx-auto relative">
+          <div class="absolute top-[17px] right-7 left-7 h-0.5 bg-slate-200"></div>
+          <div id="progress-line" class="absolute top-[17px] right-7 h-0.5 bg-brand-royal transition-all duration-300" style="width: 0%;"></div>
+          <button type="button" onclick="goToStep(1)" class="step-dot flex-1 flex flex-col items-center gap-1 relative z-10 cursor-pointer py-0.5" data-step="1">
+            <span class="w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold border-2 transition">1</span>
+            <span class="text-[12px] sm:text-[13px] font-medium leading-tight text-center">הכיתה<br class="sm:hidden"> והשיעור</span>
+          </button>
+          <button type="button" onclick="goToStep(2)" class="step-dot flex-1 flex flex-col items-center gap-1 relative z-10 cursor-pointer py-0.5" data-step="2">
+            <span class="w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold border-2 transition">2</span>
+            <span class="text-[12px] sm:text-[13px] font-medium leading-tight text-center">מיומנות</span>
+          </button>
+          <button type="button" onclick="goToStep(3)" class="step-dot flex-1 flex flex-col items-center gap-1 relative z-10 cursor-pointer py-0.5" data-step="3">
+            <span class="w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold border-2 transition">3</span>
+            <span class="text-[12px] sm:text-[13px] font-medium leading-tight text-center">הקושי<br class="sm:hidden"> בכיתה</span>
+          </button>
+          <button type="button" onclick="goToStep(4)" class="step-dot flex-1 flex flex-col items-center gap-1 relative z-10 cursor-pointer py-0.5" data-step="4">
+            <span class="w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold border-2 transition">4</span>
+            <span class="text-[12px] sm:text-[13px] font-medium leading-tight text-center">כלי<br class="sm:hidden"> העזר</span>
+          </button>
+          <button type="button" onclick="goToStep(5)" class="step-dot flex-1 flex flex-col items-center gap-1 relative z-10 cursor-pointer py-0.5" data-step="5">
+            <span class="w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold border-2 transition">5</span>
+            <span class="text-[12px] sm:text-[13px] font-medium leading-tight text-center">מוכן<br class="sm:hidden"> לכיתה</span>
+          </button>
+        </div>
+      </nav>
+
+      <!-- STEP 1: LESSON CONTEXT -->
+      <div id="step-1" class="step-panel bg-surface rounded-[24px] sm:rounded-[28px] shadow-floating border border-line/80 p-5 sm:p-9 step-transition">
+        <div class="mb-5 sm:mb-6">
+          <span class="text-[13px] font-semibold text-brand-royal bg-brand-soft px-3 py-1 rounded-full">שלב 1 מתוך 5</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-ink mt-3 leading-snug">בחרי כיתה ונושא שיעור</h2>
+          <p class="text-muted text-sm mt-1">התחילי מבחירת שכבת הגיל, ולאחר מכן כתבי את המקצוע ונושא השיעור.</p>
+        </div>
+
+        <div class="mb-5">
+          <label class="block text-sm font-semibold text-ink mb-2">1. בחרי כיתה</label>
+          <div id="grade-options" class="grid grid-cols-4 sm:grid-cols-8 gap-2"></div>
+          <p id="grade-policy-hint" class="text-sm text-muted mt-2.5 flex items-start gap-1.5 leading-relaxed"></p>
+        </div>
+
+        <div id="zh-ai-choice-box" class="hidden mb-6 bg-indigo-50/70 border border-indigo-200/80 rounded-2xl p-4">
+          <label class="block text-sm font-bold text-brand-indigo mb-2">בכיתות ז'–ח' מותר שילוב AI לתלמידים — במה תרצי להתנסות הפעם?</label>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <button type="button" id="btn-mode-physical" onclick="selectWorkMode('physical')" class="p-3 rounded-xl border text-right transition cursor-pointer flex items-start gap-2.5">
+              <i data-lucide="file-text" class="w-5 h-5 mt-0.5 shrink-0"></i>
+              <div>
+                <div class="text-sm font-bold">כלי עזר פיזי</div>
+                <div class="text-[13px] opacity-80">כרטיסיית עבודה או מצגת הנחיה לכיתה</div>
+              </div>
+            </button>
+            <button type="button" id="btn-mode-ai" onclick="selectWorkMode('ai')" class="p-3 rounded-xl border text-right transition cursor-pointer flex items-start gap-2.5">
+              <i data-lucide="sparkles" class="w-5 h-5 mt-0.5 shrink-0"></i>
+              <div>
+                <div class="text-sm font-bold">משימה עם AI</div>
+                <div class="text-[13px] opacity-80">כלי בקרה שמחייב חשיבה ומונע העתק-הדבק</div>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-7">
+          <div>
+            <label for="subject-input" class="block text-sm font-semibold text-ink mb-1.5">2. מקצוע</label>
+            <input id="subject-input" type="text" oninput="updateDraftState()" placeholder="שפה / מדעים / חשבון..."
+              class="w-full px-4 py-3 rounded-2xl border border-line bg-slate-50/70 focus:bg-white focus:border-brand-royal focus:ring-4 focus:ring-brand-royal/10 outline-none text-base transition" />
+          </div>
+          <div class="sm:col-span-2">
+            <label for="topic-input" class="block text-sm font-semibold text-ink mb-1.5">3. נושא השיעור</label>
+            <input id="topic-input" type="text" oninput="updateDraftState()" placeholder="למשל: הבנת הנקרא, שברים פשוטים, מחזור המים..."
+              class="w-full px-4 py-3 rounded-2xl border border-line bg-slate-50/70 focus:bg-white focus:border-brand-royal focus:ring-4 focus:ring-brand-royal/10 outline-none text-base transition" />
+          </div>
+        </div>
+
+        <div class="flex justify-end">
+          <button type="button" onclick="validateStep1()" class="w-full sm:w-auto pill-gradient text-white font-semibold px-7 py-3.5 sm:py-3 rounded-full shadow-pill flex items-center justify-center gap-2 text-base transition cursor-pointer">
+            <span>המשך לבחירת מיומנות</span>
+            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP 2: SKILL SELECTION -->
+      <div id="step-2" class="step-panel hidden bg-surface rounded-[24px] sm:rounded-[28px] shadow-floating border border-line/80 p-5 sm:p-9 step-transition">
+        <div class="mb-5 sm:mb-6">
+          <span class="text-[13px] font-semibold text-brand-royal bg-brand-soft px-3 py-1 rounded-full">שלב 2 מתוך 5</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-ink mt-3 leading-snug">איזו מיומנות של לומד עצמאי תרצי לפתח?</h2>
+          <p class="text-muted text-sm mt-1">בחרי מיומנות אחת או יותר (למי שרוצה לשלב) מתוך שני האשכולות.</p>
+        </div>
+
+        <div id="skills-clusters-container" class="space-y-4 sm:space-y-5 mb-6 sm:mb-7"></div>
+
+        <div class="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
+          <button type="button" onclick="goToStep(1)" class="text-muted hover:text-ink px-4 py-3 rounded-full text-sm font-medium flex items-center justify-center gap-1.5 transition cursor-pointer">
+            <i data-lucide="arrow-right" class="w-4 h-4"></i><span>חזרה</span>
+          </button>
+          <button type="button" onclick="validateStep2()" class="pill-gradient text-white font-semibold px-7 py-3.5 sm:py-3 rounded-full shadow-pill flex items-center justify-center gap-2 text-base transition cursor-pointer">
+            <span>המשך לזיהוי הקושי בכיתה</span><i data-lucide="arrow-left" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP 3: CLASSROOM DIFFICULTY -->
+      <div id="step-3" class="step-panel hidden bg-surface rounded-[24px] sm:rounded-[28px] shadow-floating border border-line/80 p-5 sm:p-9 step-transition">
+        <div class="mb-5 sm:mb-6">
+          <span class="text-[13px] font-semibold text-brand-royal bg-brand-soft px-3 py-1 rounded-full">שלב 3 מתוך 5</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-ink mt-3 leading-snug">מה הכי מקשה על התלמידים במיומנות הזו?</h2>
+          <p class="text-muted text-sm mt-1">אפשר לבחור יותר מאפשרות אחת מתוך הרשימה, או לכתוב במילים שלך.</p>
+        </div>
+
+        <div id="friction-chips" class="flex flex-wrap gap-2 mb-4"></div>
+
+        <div class="mb-6 sm:mb-7">
+          <label for="friction-input" class="block text-sm font-semibold text-muted mb-1.5">הקשיים שנבחרו / תיאור נוסף במילים שלך:</label>
+          <textarea id="friction-input" rows="3" oninput="syncChipsFromTextarea()"
+            placeholder="סמני למעלה אפשרות אחת או יותר, או כתבי כאן מה קורה בכיתה..."
+            class="w-full px-4 py-3 rounded-2xl border border-line bg-slate-50/70 focus:bg-white focus:border-brand-royal focus:ring-4 focus:ring-brand-royal/10 outline-none text-base transition resize-none"></textarea>
+        </div>
+
+        <div class="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
+          <button type="button" onclick="goToStep(2)" class="text-muted hover:text-ink px-4 py-3 rounded-full text-sm font-medium flex items-center justify-center gap-1.5 transition cursor-pointer">
+            <i data-lucide="arrow-right" class="w-4 h-4"></i><span>חזרה</span>
+          </button>
+          <button type="button" onclick="validateStep3()" class="pill-gradient text-white font-semibold px-7 py-3.5 sm:py-3 rounded-full shadow-pill flex items-center justify-center gap-2 text-base transition cursor-pointer">
+            <span>הצג רעיונות לכלי עזר</span><i data-lucide="sparkles" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP 4: SCAFFOLD CARDS -->
+      <div id="step-4" class="step-panel hidden bg-surface rounded-[24px] sm:rounded-[28px] shadow-floating border border-line/80 p-5 sm:p-9 step-transition">
+        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 mb-5">
+          <div>
+            <span class="text-[13px] font-semibold text-brand-royal bg-brand-soft px-3 py-1 rounded-full">שלב 4 מתוך 5</span>
+            <h2 id="step4-title" class="text-xl sm:text-2xl font-bold text-ink mt-3 leading-snug">בחרי כלי עזר (פיגום) לתרגול המיומנות</h2>
+            <p id="step4-subtitle" class="text-muted text-sm mt-1">כלי עזר קצר שמנחה את התלמידים צעד-אחר-צעד ועוזר להם להתקדם בעצמם.</p>
+          </div>
+        </div>
+
+        <div id="scaffolds-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-5"></div>
+
+        <div class="flex items-center justify-between pt-1">
+          <button type="button" onclick="goToStep(3)" class="text-muted hover:text-ink px-4 py-3 rounded-full text-sm font-medium flex items-center justify-center gap-1.5 transition cursor-pointer">
+            <i data-lucide="arrow-right" class="w-4 h-4"></i><span>חזרה</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP 5: READY TO USE -->
+      <div id="step-5" class="step-panel hidden step-transition space-y-4 sm:space-y-5">
+
+        <div class="bg-surface print-card rounded-[24px] sm:rounded-[28px] shadow-floating border border-line/80 p-5 sm:p-8">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+            <div id="summary-badges" class="flex flex-wrap gap-1.5"></div>
+            <div class="flex items-center gap-2 no-print self-start sm:self-auto">
+              <button type="button" onclick="downloadPrintableCard()" class="bg-slate-100 hover:bg-slate-200 text-ink px-3.5 py-2 rounded-full text-[13px] font-semibold flex items-center gap-1.5 transition cursor-pointer">
+                <i data-lucide="printer" class="w-4 h-4"></i><span>הורדה להדפסה</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="bg-slate-50 border border-slate-200/90 rounded-2xl p-4 sm:p-6 mb-4 sm:mb-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-3 gap-2">
+              <h3 id="summary-scaffold-title" class="font-bold text-lg sm:text-xl text-brand-indigo leading-snug"></h3>
+              <button type="button" onclick="copyReadyCardText()" class="no-print self-start sm:self-auto text-[13px] font-semibold text-brand-royal bg-white hover:bg-brand-soft border border-brand-border px-3.5 py-2 rounded-full flex items-center gap-1.5 transition cursor-pointer">
+                <i data-lucide="copy" class="w-4 h-4"></i><span>העתק כרטיסייה מוכנה לשימוש</span>
+              </button>
+            </div>
+            <div id="summary-scaffold-details" class="space-y-2.5 text-base text-slate-700 leading-relaxed"></div>
+          </div>
+
+          <div class="bg-indigo-50/70 border border-indigo-200/80 rounded-2xl p-4 mb-5">
+            <div class="flex items-start gap-2 text-brand-indigo mb-1.5">
+              <i data-lucide="compass" class="w-4 h-4 mt-1 shrink-0"></i>
+              <span><span class="font-bold text-base">השאלה המנחה להתנסות שלי בכיתה</span> <span class="text-sm font-medium text-brand-royal/80">(למעקב ואיסוף עדויות)</span></span>
+            </div>
+            <p id="summary-inquiry-question" class="text-ink font-semibold text-base sm:text-lg leading-relaxed"></p>
+          </div>
+
+          <div class="no-print">
+            <label for="reflection-notes" class="block text-base font-bold text-ink mb-1.5">מה ראיתי בכיתה? (למילוי אחרי ההתנסות):</label>
+            <textarea id="reflection-notes" rows="3" oninput="saveReflectionNotes()"
+              placeholder="חזרי לכאן אחרי השיעור ותעדי בקצרה: האם התלמידים נעזרו בכלי העזר והצליחו להתקדם בעצמם?"
+              class="w-full px-4 py-3 rounded-2xl border border-line bg-slate-50/70 focus:bg-white focus:border-brand-royal outline-none text-base transition resize-none"></textarea>
+          </div>
+
+        </div>
+
+        <div class="bg-slate-900 text-white rounded-[24px] shadow-floating p-5 sm:p-6 no-print">
+          <div class="flex items-center justify-between gap-3 flex-wrap mb-3">
+            <div>
+              <span class="text-[13px] font-semibold text-sky-400">אופציונלי • התאמה לטקסט ספציפי</span>
+              <h3 class="text-lg font-bold">פרומפט מוכן להמשך ב-Gemini / ChatGPT</h3>
+            </div>
+            <button type="button" onclick="copyPrompt()" class="pill-gradient text-white font-semibold px-4 py-2.5 rounded-full shadow-pill flex items-center gap-1.5 text-[13px] transition cursor-pointer">
+              <i data-lucide="copy" class="w-4 h-4"></i><span>העתק פרומפט</span>
+            </button>
+          </div>
+          <p class="text-slate-300 text-sm mb-2.5">אפשר להשתמש בכרטיסייה שלמעלה כמו שהיא, או להדביק את הפרומפט במודל שפה כדי להתאים אותה לטקסט הספציפי של השיעור:</p>
+          <textarea id="generated-prompt" readonly rows="5" class="w-full bg-slate-950/90 text-slate-200 border border-slate-700/80 rounded-xl p-3 text-sm leading-relaxed font-sans outline-none"></textarea>
+        </div>
+
+        <div class="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-between gap-2.5 pb-4 no-print">
+          <button type="button" onclick="goToStep(4)" class="text-muted hover:text-ink px-4 py-3 text-sm font-medium flex items-center justify-center gap-1.5 cursor-pointer">
+            <i data-lucide="arrow-right" class="w-4 h-4"></i><span>בחירת כלי עזר אחר</span>
+          </button>
+          <button type="button" onclick="startNewInquiry()" class="bg-brand-soft hover:bg-indigo-100 text-brand-royal px-5 py-3 rounded-full text-sm font-semibold flex items-center justify-center gap-1.5 transition cursor-pointer">
+            <i data-lucide="plus" class="w-4 h-4"></i><span>תכנון התנסות נוספת</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ADMIN DASHBOARD ==================== -->
+    <section id="admin-screen" class="hidden step-transition space-y-4 sm:space-y-5 pb-6">
+      <div class="gc-stage rounded-[24px] sm:rounded-[28px] shadow-floating p-5 sm:p-8 pb-16 sm:pb-20">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <span class="inline-block text-[13px] font-semibold bg-white/15 border border-white/20 px-3 py-0.5 rounded-full">צוות ההובלה • קהילת ויצמן</span>
+            <h2 class="text-2xl sm:text-[30px] font-bold mt-2">מסך בקרה</h2>
+            <p id="admin-updated" class="text-white/75 text-sm">טוען…</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="loadAdmin()" class="bg-white/15 hover:bg-white/25 border border-white/25 px-4 py-2 rounded-full text-sm font-medium flex items-center gap-1.5 cursor-pointer">
+              <i data-lucide="refresh-cw" class="w-4 h-4"></i><span>רענון</span>
+            </button>
+            <button type="button" onclick="closeAdmin()" class="bg-white text-brand-indigo px-4 py-2 rounded-full text-sm font-semibold flex items-center gap-1.5 cursor-pointer">
+              <i data-lucide="arrow-right" class="w-4 h-4"></i><span>יציאה ממסך הבקרה</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="admin-stats" class="grid grid-cols-1 min-[420px]:grid-cols-2 lg:grid-cols-4 gap-3 !-mt-14 sm:!-mt-16 relative px-2 sm:px-4"></div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5">
+        <div class="lg:col-span-7 bg-surface rounded-[24px] shadow-floating border border-line/80 p-5 sm:p-6">
+          <h3 class="text-lg font-bold mb-4">פילוח לפי מיומנות</h3>
+          <div id="admin-skill-bars" class="space-y-3"></div>
+        </div>
+        <div class="lg:col-span-5 bg-surface rounded-[24px] shadow-floating border border-line/80 p-5 sm:p-6">
+          <h3 class="text-lg font-bold mb-4">אופן עבודה</h3>
+          <div id="admin-donut" class="flex flex-wrap items-center gap-5"></div>
+          <h3 class="text-lg font-bold mt-6 mb-3">פילוח לפי כיתה</h3>
+          <div id="admin-grade-bars" class="space-y-2.5"></div>
+        </div>
+      </div>
+
+      <div class="bg-surface rounded-[24px] shadow-floating border border-line/80 p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h3 class="text-lg font-bold">המורות בקהילה</h3>
+          <span id="admin-teachers-note" class="text-[13px] text-muted"></span>
+        </div>
+        <div class="scroll"><table class="stack w-full text-sm text-right border-collapse" id="admin-teachers"></table></div>
+      </div>
+
+      <div class="bg-surface rounded-[24px] shadow-floating border border-line/80 p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <h3 class="text-lg font-bold">כל התכנונים</h3>
+          <div class="flex flex-wrap gap-3">
+            <button type="button" onclick="downloadCommunityCsv()" class="text-sm font-semibold text-brand-royal hover:underline flex items-center gap-1.5 cursor-pointer py-1">
+              <i data-lucide="download" class="w-4 h-4"></i><span>הורדה כ-CSV</span>
+            </button>
+            <button type="button" onclick="copyCommunityTsv()" class="text-sm font-semibold text-brand-royal hover:underline flex items-center gap-1.5 cursor-pointer py-1">
+              <i data-lucide="copy" class="w-4 h-4"></i><span>העתקה לגיליון</span>
+            </button>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_auto_auto] gap-2 mb-4">
+          <input id="admin-search" type="search" oninput="renderAdminSubmissions()" placeholder="חיפוש לפי מורה, נושא או כלי עזר…" class="w-full px-4 py-2.5 rounded-full border border-line bg-slate-50/70 focus:bg-white focus:border-brand-royal outline-none text-base" />
+          <select id="admin-grade-filter" onchange="renderAdminSubmissions()" class="px-4 py-2.5 rounded-full border border-line bg-white text-base"></select>
+          <select id="admin-skill-filter" onchange="renderAdminSubmissions()" class="px-4 py-2.5 rounded-full border border-line bg-white text-base"></select>
+        </div>
+        <p id="admin-sub-count" class="text-sm text-muted mb-2"></p>
+        <div id="admin-submissions" class="space-y-3"></div>
+      </div>
+
+      <div id="admin-activity-panel" class="bg-surface rounded-[24px] shadow-floating border border-line/80 p-5 sm:p-6">
+        <h3 class="text-lg font-bold mb-3">יומן פעילות אחרון</h3>
+        <ol id="admin-activity" class="space-y-1.5 text-sm"></ol>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== SAVED PLANS MODAL ==================== -->
+  <div id="notebook-modal" class="modal-wrap fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+    <div class="modal-panel bg-surface rounded-[28px] max-w-[700px] w-full flex flex-col shadow-2xl border border-line overflow-hidden" role="dialog" aria-modal="true">
+      <div class="p-5 border-b border-line flex items-center justify-between gap-3">
+        <div>
+          <span class="text-[13px] font-semibold text-brand-royal"><span id="modal-teacher-name"></span> • תיעוד ההתנסויות שלי</span>
+          <h3 class="font-bold text-lg text-ink">התכנונים שלי</h3>
+        </div>
+        <button type="button" onclick="closeNotebookModal()" aria-label="סגירה" class="w-10 h-10 rounded-full hover:bg-slate-100 flex items-center justify-center text-muted cursor-pointer shrink-0">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="notebook-list" class="p-5 overflow-y-auto space-y-3 flex-1"></div>
+      <div class="p-4 border-t border-line bg-slate-50 flex items-center justify-between gap-3 flex-wrap">
+        <div class="flex items-center gap-4 flex-wrap">
+          <button type="button" onclick="exportTeacherNotebook()" class="text-sm font-semibold text-brand-royal hover:underline flex items-center gap-1.5 cursor-pointer py-2">
+            <i data-lucide="download" class="w-4 h-4"></i><span>הורדת התכנונים לקובץ</span>
+          </button>
+          <button type="button" onclick="copyTeacherNotebook()" class="text-sm font-semibold text-brand-royal hover:underline flex items-center gap-1.5 cursor-pointer py-2">
+            <i data-lucide="copy" class="w-4 h-4"></i><span>העתקה</span>
+          </button>
+        </div>
+        <button type="button" onclick="closeNotebookModal()" class="bg-ink text-white px-5 py-2.5 rounded-full text-sm font-medium cursor-pointer">סגירה</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ADMIN CODE MODAL ==================== -->
+  <div id="admin-modal" class="modal-wrap fixed inset-0 z-50 hidden bg-slate-900/55 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+    <div class="modal-panel bg-surface rounded-[28px] max-w-[460px] w-full flex flex-col shadow-2xl border border-line overflow-hidden" role="dialog" aria-modal="true" aria-labelledby="admin-modal-title">
+      <div class="gc-stage p-5 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <span class="gc-badge is-soft"><i data-lucide="shield-check" class="w-5 h-5"></i></span>
+          <div>
+            <span class="text-[13px] text-white/75">קהילת ויצמן</span>
+            <h3 id="admin-modal-title" class="font-bold text-lg">כניסת צוות ההובלה</h3>
+          </div>
+        </div>
+        <button type="button" onclick="closeAdminModal()" aria-label="סגירה" class="w-10 h-10 rounded-full hover:bg-white/10 flex items-center justify-center cursor-pointer shrink-0">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form onsubmit="submitAdminCode(event)" class="p-5 space-y-3">
+        <label for="admin-code-input" class="block text-sm font-semibold">סיסמת מסך הבקרה</label>
+        <p id="admin-hint" class="hidden text-[13px] text-brand-indigo bg-brand-soft rounded-2xl px-4 py-2.5 leading-relaxed"></p>
+        <input id="admin-code-input" type="password" autocomplete="off" class="w-full px-5 py-3.5 rounded-full border border-line bg-slate-50/70 focus:bg-white focus:border-brand-royal focus:ring-4 focus:ring-brand-royal/10 outline-none text-base" />
+        <p id="admin-error" class="hidden text-sm text-rose-800 bg-rose-50 border border-rose-200 rounded-2xl px-4 py-2.5" role="alert"></p>
+        <button type="submit" id="admin-submit-btn" class="w-full pill-gradient text-white font-semibold px-6 py-3.5 rounded-full shadow-pill flex items-center justify-center gap-2 text-base cursor-pointer">
+          <span id="admin-submit-text">כניסה למסך הבקרה</span><i data-lucide="arrow-left" class="w-4 h-4"></i>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // ==================== הגדרות חיבור לענן ====================
+    // כתובת Web App של Google Apps Script (ראו apps-script/Code.gs).
+    // פועלת כשהאפליקציה מתארחת מחוץ ל-claude.ai. כשהיא ריקה ואין חיבור אחר – מצב הדגמה מקומי.
+    // בתוך claude.ai האפליקציה שומרת אוטומטית במאגר הנתונים של העמוד.
+    const SCRIPT_URL = '';
+    const SAVE_DEBOUNCE_MS = 1400;
+    const RETRY_MS = 30000;
+
+    // ==================== PEDAGOGICAL DATABASE ====================
+    // כל כיתה מצביעה על עמודה במטריצה. ב' וג' חולקות את עמודת bc, ד' וה' את עמודת de.
+    const GRADES = [
+      { id: 'a', label: "כיתה א'", short: "א'", col: 'a', canChooseAI: false, hint: 'כלי עזר פיזי מוחשי עם אייקונים וסרגל חייכנים/כוכבים' },
+      { id: 'b', label: "כיתה ב'", short: "ב'", col: 'bc', canChooseAI: false, hint: 'כרטיסיית עבודה מוחשית לשולחן או למחברת' },
+      { id: 'c', label: "כיתה ג'", short: "ג'", col: 'bc', canChooseAI: false, hint: 'כרטיסיית עבודה מוחשית לשולחן או למחברת' },
+      { id: 'd', label: "כיתה ד'", short: "ד'", col: 'de', canChooseAI: false, hint: 'כרטיסיית עבודה מוחשית המפרקת את המשימה לצעדים' },
+      { id: 'e', label: "כיתה ה'", short: "ה'", col: 'de', canChooseAI: false, hint: 'כרטיסיית עבודה מוחשית המפרקת את המשימה לצעדים' },
+      { id: 'v', label: "כיתה ו'", short: "ו'", col: 'v', canChooseAI: false, hint: 'כרטיסיית חקר והשוואה מוחשית לשולחן או למחברת' },
+      { id: 'z', label: "כיתה ז'", short: "ז'", col: 'z', canChooseAI: true, hint: 'מכיתה ז׳ ניתן לבחור בין כלי עזר פיזי לבין משימה עם AI' },
+      { id: 'h', label: "כיתה ח'", short: "ח'", col: 'h', canChooseAI: true, hint: 'מכיתה ז׳ ניתן לבחור בין כלי עזר פיזי לבין משימה עם AI' }
+    ];
+    // תכנונים ישנים שנשמרו עם שכבות משולבות ממשיכים להיפתח כמו שהם
+    const LEGACY_GRADES = [
+      { id: 'bc', label: "כיתות ב'–ג'", short: "ב'–ג'", col: 'bc', canChooseAI: false, hint: 'כרטיסיית עבודה מוחשית לשולחן או למחברת' },
+      { id: 'de', label: "כיתות ד'–ה'", short: "ד'–ה'", col: 'de', canChooseAI: false, hint: 'כרטיסיית עבודה מוחשית המפרקת את המשימה לצעדים' }
+    ];
+    const DEFAULT_GRADE = 'b';
+    function getGrade(id) {
+      return GRADES.find(g => g.id === id) || LEGACY_GRADES.find(g => g.id === id) || GRADES[1];
+    }
+
+    const CLUSTERS = [
+      { id: 'self_management', title: 'אשכול ניהול עצמי בלמידה', subtitle: 'מומלץ במיוחד לכיתות א׳–ב׳ ולביסוס הרגלי עבודה עצמאית' },
+      { id: 'thinking_knowledge', title: 'אשכול חשיבה ובניית ידע', subtitle: 'מומלץ להעמקה בתוכן, שאילת שאלות, חקר והסבר מנומק' }
+    ];
+
+    const SKILLS = [
+      {
+        id: 'planning', cluster: 'self_management', title: 'תכנון דרך למידה', icon: 'list-checks',
+        classroomLook: 'פירוק המשימה לצעדים, קביעת סדר וניהול זמן לפני שמתחילים.',
+        frictions: ['מתחילים לעבוד מיד בלי לקרוא את כל ההוראות', 'מדביקים את כל המשימה ל-AI במקום לפרק לשלבים', 'נתקעים באמצע ולא מספיקים לסיים בזמן'],
+        matrix: {
+          a: { goal: 'לעבוד לפי הסדר ולסמן V בסיום כל שלב', steps: ['👀 קוראים את רשימת השלבים', '✏️ מבצעים שלב אחד בכל פעם', '☑️ מסמנים V ובוחרים חייכן 😊😐😕'], starter: 'טבלת 3 שורות עם ריבוע לסימון V וסרגל חייכנים/כוכבים', check: 'האם סימנתי V ליד כל השלבים ברשימה?' },
+          bc: { goal: 'לסדר את שלבי המשימה בסדר הנכון לפני שמתחילים', steps: ['קוראים את כל הוראות המשימה', 'ממספרים (1, 2, 3) מה עושים קודם ומה אחר כך', 'מתחילים לעבוד לפי המספרים'], starter: '"קודם אעשה..., אחר כך..., ובסוף..."', check: 'האם התחלתי לעבוד רק אחרי שמספרתי את כל השלבים?' },
+          de: { goal: 'לחלק את המשימה ל-3 שלבים ולהציב יעד לשיעור', steps: ['מפרקים את המשימה ל-3 חלקים', 'כותבים בראש הדף עד איזה שלב אגיע היום', 'בודקים במחצית השיעור איפה אני עומד'], starter: '"היעד שלי לשיעור היום הוא לסיים עד שלב..."', check: 'האם עמדתי ביעד? אם לא – מה עיכב אותי?' },
+          v: { goal: 'תכנון חלוקת העבודה והזמן בצוות', steps: ['מיפוי חלקי המשימה', 'שיבוץ בלוח זמנים לפי השיעורים', 'קביעת תפקיד לכל חבר בצוות'], starter: 'טבלה: מספר שיעור | מה מבצעים | מי אחראי', check: 'האם לכל חבר צוות יש תפקיד מוגדר והזמן מחולק באופן ריאלי?' },
+          z: { goal: 'תכנון שלבי העבודה וחלוקת תפקידים', steps: ['מיפוי חלקי המשימה', 'שיבוץ בלוח זמנים', 'קביעת תפקיד לכל חבר'], starter: 'טבלה: שלב | מה מבצעים | מי אחראי', check: 'האם לכל חבר צוות יש תפקיד מוגדר?' },
+          h: { goal: 'בניית תוכנית עבודה וקביעת סדר עדיפויות', steps: ['גזירת רשימת משימות מדרישות העבודה', 'מיון לפי סדר לוגי', 'הקצאת זמן כולל בדיקה ותיקונים'], starter: 'לוח תכנון הכולל זמן לבדיקה לפני הגשה', check: 'האם התוכנית כוללת זמן לבדיקה ולתיקונים?' }
+        }
+      },
+      {
+        id: 'perseverance', cluster: 'self_management', title: 'התמדה ופתרון בעיות', icon: 'shield-check',
+        classroomLook: 'הפעלת אסטרטגיות והיוועצות בחבר לשולחן לפני פנייה למורה.',
+        frictions: ['מרימים יד מיד כשמשהו לא מובן בלי לנסות', 'מבקשים מ-AI פתרון מלא במקום רמז', 'מתייאשים מול שאלה ארוכה'],
+        matrix: {
+          a: { goal: 'לנסות לבד ועם חבר לשולחן לפני שמרימים יד למורה', steps: ['✋ מנסים פעם אחת לבד', '🤝 שואלים חבר לשולחן', '🙋‍♀️ רק אם לא הצלחנו – מרימים יד'], starter: '"חבר, תוכל להראות לי איך הבנת את..."', check: 'האם ניסיתי לבד ושאלתי חבר לפני שפניתי למורה?' },
+          bc: { goal: 'לבצע 3 פעולות כשנתקעים לפני שפונים למורה', steps: ['קוראים שוב את ההוראה לאט', 'בודקים בדוגמה שעל הלוח/במחברת', 'מתייעצים עם חבר לשולחן'], starter: '"קראתי שוב, בדקתי בדוגמה ושאלתי חבר – ועכשיו אני יודע ש..."', check: 'האם עברתי את כל 3 השלבים לפני שפניתי למורה?' },
+          de: { goal: 'לפרק שאלה קשה לחלקים ולחפש תשובה בטקסט', steps: ['מסמנים את המילה שלא מובנת בשאלה', 'מחלקים את השאלה ל-2 שאלות קטנות', 'חוזרים לפסקה המתאימה בטקסט'], starter: '"החלק הראשון של השאלה מבקש..., והחלק השני מבקש..."', check: 'האם פתרתי לפחות חלק אחד בעזרת הפירוק?' },
+          v: { goal: 'השוואת 2 דרכי פתרון לפני בקשת עזרה', steps: ['מגדירים מה הבעיה במשימה', 'מעלים 2 דרכי פתרון אפשריות', 'משווים יתרונות וחסרונות ובוחרים'], starter: 'טבלה: דרך א\' (יתרון/חיסרון) | דרך ב\' (יתרון/חיסרון)', check: 'האם בחנתי שתי חלופות אמיתיות לפני שפניתי למורה?' },
+          z: { goal: 'בחינת 2 דרכי פתרון לפני בקשת עזרה', steps: ['מגדירים את הבעיה', 'מעלים 2 דרכי פתרון', 'משווים יתרונות וחסרונות'], starter: 'טבלה: דרך פתרון א\' | דרך פתרון ב\'', check: 'האם בחנתי שתי חלופות אמיתיות?' },
+          h: { goal: 'איתור נקודת הקושי וניסוח פנייה ממוקדת לעזרה', steps: ['מזהים באיזה שלב נעצרתי', 'מנסחים מה כבר ניסיתי לעשות', 'פונים לעמית או לעזר החשיבה'], starter: '"הצלחתי עד..., ניסיתי..., נתקעתי ב..."', check: 'האם הגדרתי במדויק איפה נתקעתי?' }
+        }
+      },
+      {
+        id: 'reflection', cluster: 'self_management', title: 'רפלקציה ובקרה', icon: 'sparkles',
+        classroomLook: 'עצירה לבדיקה עצמית ותיקון טעויות לפני הגשת העבודה.',
+        frictions: ['מגישים דף מיד בלי לבדוק טעויות', 'קשה להבחין בין כתיבת התלמיד לתוצר AI', 'מתקשים לבצע הערכה עצמית מותאמת'],
+        matrix: {
+          a: { goal: 'לבדוק בסוף הדף איך עבדתי היום', steps: ['🛑 עוצרים בסיום העבודה', '🤔 חושבים איך הסתדרתי', '😊 צובעים חייכן או כוכב מתאים'], starter: 'סרגל הערכה: 😃 הצלחתי לבד | 🙂 נעזרתי בחבר | 😕 היה לי קשה', check: 'האם צבעתי חייכן/כוכב לפני שהגשתי את הדף?' },
+          bc: { goal: 'לבדוק מה הצלחתי ומה אשפר בפעם הבאה', steps: ['מסתכלים על העבודה שעשיתי', 'משלימים 2 משפטי סיכום במחברת'], starter: '"היום הצלחתי לבד ב..." | "בפעם הבאה אנסה..."', check: 'האם השלמתי את שני המשפטים?' },
+          de: { goal: 'לבדוק את העבודה מול צ\'ק-ליסט דרישות לפני ההגשה', steps: ['קוראים את רשימת הדרישות', 'עוברים סעיף-סעיף ומסמנים', 'מתקנים מה שחסר'], starter: 'צ\'ק-ליסט: האם עניתי על כל השאלות? | האם נימקתי? | האם כתבתי ברור?', check: 'האם תיקנתי לפחות דבר אחד בעקבות הבדיקה?' },
+          v: { goal: 'עצירת ביניים לבחינת דרך העבודה שלי', steps: ['עוצרים באמצע המשימה', 'מזהים פעולה מקדמת ופעולה מעכבת', 'כותבים החלטה להמשך'], starter: '"מה שמקדם אותי הוא... מה שמעכב אותי הוא... לכן אקפיד על..."', check: 'האם התייחסתי לדרך העבודה שלי ולא רק לתוצאה?' },
+          z: { goal: 'עצירת ביניים לבחינת דרכי הלמידה', steps: ['עוצרים באמצע היחידה', 'מזהים מה מקדם ומה מעכב', 'כותבים החלטה לשיעור הבא'], starter: '"מה שמקדם אותי הוא... לכן בשיעור הבא אקפיד על..."', check: 'האם התייחסתי לתהליך העבודה?' },
+          h: { goal: 'ניתוח הרגלי הלמידה והסקת מסקנה להמשך', steps: ['בוחנים התמודדות עם אתגר', 'מזהים אסטרטגיה יעילה', 'מגדירים שינוי לפעם הבאה'], starter: '"מה אעשה אחרת בפעם הבאה?"', check: 'האם הסקתי מסקנה יישומית?' }
+        }
+      },
+      {
+        id: 'questions', cluster: 'thinking_knowledge', title: 'שאילת שאלות', icon: 'help-circle',
+        classroomLook: 'זיהוי פרט מסקרן בטקסט או בתופעה וניסוח שאלה עליו.',
+        frictions: ['שואלים רק שאלות שהתשובה עליהן מועתקת מהטקסט', 'מבקשים מ-AI לנסח שאלות במקום לחשוב לבד', 'מתקשים לנסח שאלה עצמאית'],
+        matrix: {
+          a: { goal: 'לשאול שאלה על מה שמסקרן אותי בתמונה או בסיפור', steps: ['👀 מסתכלים על התמונה / מקשיבים לסיפור', '🤔 חושבים: מה מסקרן אותי?', '🗣️ אומרים שאלה לחבר לשולחן'], starter: '"מעניין אותי לדעת למה..." / "איך קרה ש..."', check: 'האם התחלתי במילת שאלה (מה, מי, למה, איך)?' },
+          bc: { goal: 'לכתוב שאלה אחת על משפט מפתיע בטקסט', steps: ['📖 קוראים את הטקסט', '✏️ מסמנים משפט מעניין', '📝 כותבים שאלה על המשפט'], starter: '"קראתי ש... ורציתי לשאול..."', check: 'האם שמתי סימן שאלה (?) בסוף?' },
+          de: { goal: 'לנסח 2 שאלות: איתור + חשיבה', steps: ['קוראים ומסמנים פרטים מעניינים', 'כותבים שאלה שהתשובה כתובה בטקסט', 'כותבים שאלה שדורשת חשיבה'], starter: 'איתור: "מה קרה כאשר..." | חשיבה: "מדוע לדעתך..."', check: 'האם השאלה השנייה דורשת חשיבה מעבר לכתוב?' },
+          v: { goal: 'ניסוח שאלת חקר פתוחה להשוואה בטקסט', steps: ['מאתרים שני גורמים או תופעות בטקסט', 'מנסחים שאלה פתוחה הבודקת קשר ביניהם', 'מאתרים נתונים להשבה'], starter: '"כיצד משפיע X על Y?" / "מהם ההבדלים בין X ל-Y?"', check: 'האם השאלה פתוחה ומחייבת בדיקה בטקסט?' },
+          z: { goal: 'ניסוח שאלת חקר פתוחה', steps: ['מאתרים שני גורמים בטקסט', 'מנסחים שאלה על קשר או השפעה', 'אוספים נתונים מהטקסט'], starter: '"כיצד משפיע X על Y?"', check: 'האם השאלה מחייבת בדיקה והשוואה?' },
+          h: { goal: 'ניסוח שאלות ביקורתיות הבודקות מה חסר בטקסט', steps: ['מזהים נקודות עמומות או חד-צדדיות', 'מנסחים 2 שאלות ביקורתיות'], starter: '"איזה מידע חסר כדי להבין את התמונה המלאה?"', check: 'האם השאלות מאתגרות את הטקסט?' }
+        }
+      },
+      {
+        id: 'inquiry', cluster: 'thinking_knowledge', title: 'חקר ועיבוד מידע', icon: 'book-open-check',
+        classroomLook: 'איתור מידע רלוונטי, מיון וסיכום במילים של התלמיד.',
+        frictions: ['מעתיקים פסקאות שלמות מילה במילה', 'מבקשים מ-AI סיכום ומגישים בלי לקרוא', 'מתקשים להבחין בין עיקר לטפל'],
+        matrix: {
+          a: { goal: 'למצוא ולסמן מילה או פרט מבוקש בקטע', steps: ['👂 בודקים איזו מילה או פרט מחפשים', '👆 עוקבים עם האצבע שורה אחר שורה', '🖍️ מסמנים בצבע'], starter: '"מצאתי את המילה / הפרט בשורה..."', check: 'האם סימנתי בדיוק את מה שהתבקשתי?' },
+          bc: { goal: 'למצוא את משפט המפתח בכל פסקה', steps: ['קוראים פסקה אחת בכל פעם', 'שואלים: על מה הפסקה מדברת בעיקר?', 'ממרקרים משפט מפתח אחד'], starter: '"המשפט הכי חשוב בפסקה זו הוא..."', check: 'האם סימנתי משפט מפתח אחד בלבד בכל פסקה?' },
+          de: { goal: 'לתת כותרת לכל פסקה ולסכם במילים שלי', steps: ['כותבים כותרת קצרה לכל פסקה', 'מסתירים את הטקסט', 'כותבים 2 משפטים במילים שלי'], starter: '"בפסקה זו מוסבר כי..."', check: 'האם הסיכום כתוב במילים שלי ולא מועתק?' },
+          v: { goal: 'השוואה בין שני קטעי מידע בטבלת קריטריונים', steps: ['קוראים שני קטעים ומסמנים פרטים', 'מארגנים בטבלת השוואה', 'כותבים פסקת מסקנות במילים שלי'], starter: 'טבלה: קריטריון | קטע א\' | קטע ב\' + "מן ההשוואה עולה כי..."', check: 'האם ההשוואה מבוססת על קריטריונים אחידים?' },
+          z: { goal: 'השוואה בין קטעי מידע וכתיבת מסקנות', steps: ['מסמנים פרטים מרכזיים', 'מארגנים בטבלת השוואה', 'מסכמים במילים שלי'], starter: '"מן ההשוואה עולה כי..."', check: 'האם הסיכום מנוסח במילים שלי?' },
+          h: { goal: 'בדיקת אמינות מקורות וכתיבת סיכום ממזג', steps: ['איתור מידע מ-2 מקורות', 'בדיקת כותב ותאריך', 'מיזוג המידע לטקסט רציף אחד'], starter: '"משילוב המקורות עולה כי..."', check: 'האם הסיכום משלב מידע מכל המקורות?' }
+        }
+      },
+      {
+        id: 'reasoning', cluster: 'thinking_knowledge', title: 'נימוק והסבר', icon: 'message-square-quote',
+        classroomLook: 'הסברת הדרך וביסוס תשובה בראיה או הוכחה מהטקסט.',
+        frictions: ['כותבים תשובה של מילה אחת ללא נימוק', 'מעתיקים טיעון מוכן מ-AI בלי להבין', 'מתקשים לחבר בין הטענה להוכחה'],
+        matrix: {
+          a: { goal: 'להסביר למה בחרתי בתשובה שלי', steps: ['👉 בוחרים תשובה', '🤔 חושבים למה היא נכונה', '🗣️ משלימים את המשפט'], starter: '"בחרתי ב... בגלל ש..."', check: 'האם השתמשתי במילה "בגלל ש..." בהסבר?' },
+          bc: { goal: 'להוכיח את התשובה בעזרת משפט מתוך הטקסט', steps: ['כותבים את התשובה', 'ממרקרים בטקסט את המשפט שמוכיח אותה', 'משלימים את התבנית'], starter: '"אני חושב ש... כי כתוב בטקסט ש..."', check: 'האם מרקרתי בטקסט את ההוכחה?' },
+          de: { goal: 'לכתוב תשובה הכוללת טענה, נימוק והוכחה', steps: ['מנסחים טענה', 'מסבירים במילים שלי (נימוק)', 'מצטטים מהטקסט (הוכחה)'], starter: '"לדעתי... משום ש... הדבר מופיע בטקסט במשפט: \'...\'"', check: 'האם יש בתשובה טענה, נימוק והוכחה?' },
+          v: { goal: 'נימוק לבחירת דרך פתרון והשוואה לחלופה', steps: ['בוחנים 2 אפשרויות פתרון', 'בוחרים דרך אחת', 'מסבירים מדוע היא עדיפה'], starter: '"בחרתי בדרך זו משום ש..., בניגוד לאפשרות השנייה..."', check: 'האם הנימוק מסביר את הבחירה עצמה?' },
+          z: { goal: 'נימוק מבוסס לבחירת דרך פתרון', steps: ['בוחנים חלופות', 'בוחרים דרך מתאימה', 'מנמקים מדוע היא עדיפה'], starter: '"בחרתי בדרך זו משום ש..."', check: 'האם הנימוק מבוסס?' },
+          h: { goal: 'כתיבת טיעון מבוסס נתונים כולל התייחסות לטענת נגד', steps: ['הצגת עמדה ונתונים', 'הצגת טענת נגד ("יש הטוענים כי...")', 'הפרכת טענת הנגד בעזרת נתונים'], starter: '"יש הטוענים כי... אולם, הנתונים מראים ש..."', check: 'האם התייחסתי לטענת נגד?' }
+        }
+      }
+    ];
+
+    // ==================== STATE & LOCAL STORAGE ====================
+    const STORAGE_KEY = 'weizmann_scaffolds_teachers_v3';
+    let currentTeacher = '';
+    let currentStep = 1;
+    let downloadsApi = null;
+    let draft = newDraft(DEFAULT_GRADE, 'physical');
+
+    function newDraft(gradeId, workMode) {
+      return {
+        id: 'inq_' + Date.now(),
+        gradeId: gradeId || DEFAULT_GRADE,
+        workMode: workMode || 'physical',
+        subject: '', topic: '', skillIds: [], selectedFrictions: [], friction: '',
+        selectedOptionIndex: null, options: [], generatedOption: null,
+        reflection: '', submittedAt: null, updatedAt: null
+      };
+    }
+
+    function esc(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/'/g, '&#39;')
+        .replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+    const clone = (o) => JSON.parse(JSON.stringify(o));
+    const withTimeout = (p, ms) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), ms))]);
+    const timeHM = (ms) => new Date(ms).toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit' });
+    const dateTime = (ms) => new Date(ms).toLocaleString('he-IL', { day: '2-digit', month: '2-digit', year: '2-digit', hour: '2-digit', minute: '2-digit' });
+
+    function getAllStore() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : null;
+        return parsed && parsed.teachers ? parsed : { teachers: {} };
+      } catch (e) { return { teachers: {} }; }
+    }
+    function saveAllStore(store) {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(store)); } catch (e) {}
+    }
+    function getTeacherRecord(name) {
+      const rec = getAllStore().teachers[name];
+      return rec ? normalizeRecord(rec) : normalizeRecord({});
+    }
+    function normalizeRecord(rec) {
+      return {
+        entries: Array.isArray(rec.entries) ? rec.entries : [],
+        lastDraft: rec.lastDraft || null,
+        deleted: Array.isArray(rec.deleted) ? rec.deleted : [],
+        updatedAt: Number(rec.updatedAt) || 0
+      };
+    }
+    function writeLocalRecord(name, rec) {
+      const store = getAllStore();
+      store.teachers[name] = rec;
+      saveAllStore(store);
+    }
+
+    // כל שינוי: שמירה מיידית ב-localStorage + תזמון שמירה בענן
+    function persistTeacherData() {
+      if (!currentTeacher) return;
+      const rec = getTeacherRecord(currentTeacher);
+      draft.updatedAt = new Date().toLocaleDateString('he-IL');
+      draft.savedAt = Date.now();
+      rec.lastDraft = clone(draft);
+      if (draft.selectedOptionIndex !== null && draft.id) {
+        const idx = rec.entries.findIndex(item => item.id === draft.id);
+        if (idx >= 0) rec.entries[idx] = clone(draft); else rec.entries.unshift(clone(draft));
+      }
+      rec.updatedAt = Date.now();
+      writeLocalRecord(currentTeacher, rec);
+      updateNotebookBadge();
+      markDirty();
+    }
+
+    function updateNotebookBadge() {
+      if (!currentTeacher) return;
+      document.getElementById('notebook-badge').textContent = getTeacherRecord(currentTeacher).entries.length;
+    }
+
+    function normalizeDraft() {
+      if (!Array.isArray(draft.skillIds)) draft.skillIds = draft.skillId ? [draft.skillId] : [];
+      if (!Array.isArray(draft.selectedFrictions)) draft.selectedFrictions = [];
+      if (!Array.isArray(draft.options)) draft.options = [];
+      if (!draft.id) draft.id = 'inq_' + Date.now();
+      if (!draft.gradeId) draft.gradeId = DEFAULT_GRADE;
+    }
+
+    // מיזוג שתי גרסאות: הגרסה העדכנית מנצחת, ותכנונים שקיימים רק בגרסה השנייה נשמרים (אלא אם נמחקו)
+    function mergeRecords(newer, older) {
+      const a = normalizeRecord(newer || {}), b = normalizeRecord(older || {});
+      const deleted = Array.from(new Set([...a.deleted, ...b.deleted])).slice(-500);
+      const ids = new Set(a.entries.map(e => e.id));
+      const entries = a.entries.concat(b.entries.filter(e => !ids.has(e.id))).filter(e => !deleted.includes(e.id));
+      return { entries, lastDraft: a.lastDraft || b.lastDraft, deleted, updatedAt: Math.max(a.updatedAt, b.updatedAt) };
+    }
+    const recordSignature = (r) => JSON.stringify([r.entries.map(e => e.id + (e.updatedAt || '') + (e.reflection || '').length), r.deleted.length]);
+
+    function refreshIcons() { if (window.lucide && lucide.createIcons) lucide.createIcons(); }
+
+    // ==================== CLOUD BACKENDS ====================
+    // כל backend מממש: ping, login, save, submit, generate (+ listSubmissions אופציונלי)
+
+    function makeScriptBackend() {
+      async function call(payload, keepalive) {
+        const body = JSON.stringify(payload);
+        const ctrl = new AbortController();
+        const t = setTimeout(() => ctrl.abort(), 25000);
+        try {
+          const r = await fetch(SCRIPT_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' }, // ללא preflight
+            body, redirect: 'follow', signal: ctrl.signal,
+            keepalive: !!keepalive && body.length < 60000
+          });
+          if (!r.ok) throw new Error('http_' + r.status);
+          const j = await r.json();
+          if (!j || j.ok === false) {
+            const e = new Error((j && j.error) || 'server_error');
+            e.code = j && j.error; e.data = j;
+            throw e;
+          }
+          return j;
+        } finally { clearTimeout(t); }
+      }
+      const auth = (name) => ({ teacher: name, token: Session.get(name) });
+      return {
+        kind: 'script',
+        adminByCode: true,
+        async ping() { const j = await call({ action: 'ping' }); return { generate: !!j.generate }; },
+        // creds: { code } בכניסה ראשונה/עם קוד, או { token } ממכשיר שמור
+        async login(name, creds) {
+          const c = creds || { token: Session.get(name) };
+          if (!c.code && !c.token) { const e = new Error('auth'); e.code = 'auth'; throw e; }
+          const j = await call({ action: 'login', teacher: name, code: c.code || undefined, token: c.code ? undefined : c.token });
+          return { record: j.record || null, isNew: !!j.isNew, token: j.token };
+        },
+        async save(name, rec, opts) {
+          const j = await call({ action: 'save', ...auth(name), record: rec }, opts && opts.keepalive);
+          return { newer: j.stale ? j.record : null };
+        },
+        async submit(name, row) { await call({ action: 'submit', ...auth(name), row }); },
+        async generate(prompt, context) { const j = await call({ action: 'generate', ...auth(currentTeacher), prompt, context }); return j.card; },
+        async adminOverview(code) {
+          const j = await call({ action: 'admin', adminCode: code, op: 'overview' });
+          return { source: 'script', users: j.users || [], submissions: j.plans ? plansToRows(j.plans) : (j.submissions || []), activity: j.activity || [], generatedAt: j.generatedAt || Date.now() };
+        },
+        async adminResetCode(code, teacher) { await call({ action: 'admin', adminCode: code, op: 'resetCode', teacher }); }
+      };
+    }
+
+    // אישור הכניסה נשמר רק ללשונית הנוכחית: בכל כניסה חדשה מקלידים שם וקוד
+    const SESSIONS_KEY = 'weizmann_sessions_v1';
+    try { localStorage.removeItem(SESSIONS_KEY); } catch (e) {}
+    const Session = {
+      mem: {},
+      get(name) {
+        if (this.mem[name]) return this.mem[name];
+        try { return sessionStorage.getItem(SESSIONS_KEY + ':' + name) || ''; } catch (e) { return ''; }
+      },
+      set(name, token) {
+        this.mem[name] = token;
+        try { sessionStorage.setItem(SESSIONS_KEY + ':' + name, token); } catch (e) {}
+      },
+      clear(name) {
+        delete this.mem[name];
+        try { sessionStorage.removeItem(SESSIONS_KEY + ':' + name); } catch (e) {}
+      }
+    };
+
+    // קוד אישי במצבים שאין בהם שרת Apps Script (חשבון Claude או מצב הדגמה): נשמר כ-hash עם salt
+    const authError = (code, data) => { const e = new Error(code); e.code = code; e.data = data; return e; };
+    function newSalt() {
+      const a = new Uint8Array(12);
+      (window.crypto || {}).getRandomValues ? crypto.getRandomValues(a) : a.forEach((_, i) => { a[i] = Math.random() * 256; });
+      return Array.from(a, b => b.toString(16).padStart(2, '0')).join('');
+    }
+    async function hashCode(salt, code) {
+      const text = salt + '|' + code;
+      if (window.crypto && crypto.subtle) {
+        const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+        return Array.from(new Uint8Array(buf), b => b.toString(16).padStart(2, '0')).join('');
+      }
+      let h = 2166136261;
+      for (let i = 0; i < text.length; i++) { h ^= text.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+      return 'f' + h.toString(16);
+    }
+    // מחזיר: { codeSalt, codeHash, isNewCode } או זורק wrong_code / bad_code
+    async function checkOrSetCode(stored, code) {
+      if (String(code || '').length < 4) throw authError('bad_code');
+      if (!stored || !stored.codeHash) {
+        const codeSalt = newSalt();
+        return { codeSalt, codeHash: await hashCode(codeSalt, code), isNewCode: true };
+      }
+      if (await hashCode(stored.codeSalt, code) !== stored.codeHash) throw authError('wrong_code');
+      return { codeSalt: stored.codeSalt, codeHash: stored.codeHash, isNewCode: false };
+    }
+    const LOCAL_CODES_KEY = 'weizmann_codes_v1';
+    const LocalCodes = {
+      read() { try { return JSON.parse(localStorage.getItem(LOCAL_CODES_KEY) || '{}') || {}; } catch (e) { return {}; } },
+      write(name, v) { const all = this.read(); all[name] = v; try { localStorage.setItem(LOCAL_CODES_KEY, JSON.stringify(all)); } catch (e) {} }
+    };
+
+    function makeDbBackend(db, user, uid, sample) {
+      const teacherKey = (name) => 't_' + Array.from(name.trim()).map(c => c.codePointAt(0).toString(36)).join('-').slice(0, 300);
+      const myDocs = () => db.collection('data/users/' + uid);
+      return {
+        kind: 'db',
+        async ping() { return { generate: !!sample }; },
+        // creds.code: כניסה עם קוד (בפעם הראשונה הקוד נשמר). בלי creds: סנכרון בתוך לשונית שכבר אומתה
+        async login(name, creds) {
+          const ref = myDocs().doc(teacherKey(name));
+          const snap = await withTimeout(ref.get(), 15000);
+          if (!snap.exists && snap.metadata && snap.metadata.fromCache) throw new Error('offline');
+          const d = snap.exists ? snap.data() : null;
+          const record = d && d.json ? JSON.parse(d.json) : null;
+          if (!creds || !creds.code) {
+            if (!Session.get(name)) throw authError('auth');
+            return { record };
+          }
+          const c = await checkOrSetCode(d, creds.code);
+          if (c.isNewCode) {
+            await withTimeout(ref.set({ name, updatedAt: (d && Number(d.updatedAt)) || 0, json: (d && d.json) || '', codeSalt: c.codeSalt, codeHash: c.codeHash }), 15000);
+          }
+          return { record, isNew: c.isNewCode && !record, codeSet: c.isNewCode && !!record, token: 'ok' };
+        },
+        // מסך הבקרה: גם לבעלת הדף נדרשת סיסמה ייעודית (נבחרת בפעם הראשונה ונשמרת כ-hash)
+        async adminGateExists() {
+          const snap = await withTimeout(myDocs().doc('admin_gate').get(), 15000);
+          return !!(snap.exists && snap.data() && snap.data().codeHash);
+        },
+        async adminOverview(code) {
+          if (!(await this.isOwner())) throw authError('not_admin');
+          const ref = myDocs().doc('admin_gate');
+          const snap = await withTimeout(ref.get(), 15000);
+          const gate = snap.exists ? snap.data() : null;
+          if (String(code || '').length < 6 && !(gate && gate.codeHash)) throw authError('admin_short');
+          const c = await checkOrSetCode(gate, code);
+          if (c.isNewCode) await withTimeout(ref.set({ codeSalt: c.codeSalt, codeHash: c.codeHash, createdAt: Date.now() }), 15000);
+          const submissions = await this.listSubmissions();
+          const byTeacher = new Map();
+          submissions.forEach(r => {
+            const t = byTeacher.get(r.teacher) || { name: r.teacher, submitted: 0, lastLogin: 0, createdAt: Infinity };
+            t.submitted++;
+            t.lastLogin = Math.max(t.lastLogin, r.submittedAtMs || 0);
+            t.createdAt = Math.min(t.createdAt, r.submittedAtMs || Date.now());
+            byTeacher.set(r.teacher, t);
+          });
+          return { source: 'db', users: [...byTeacher.values()], submissions, activity: [], generatedAt: Date.now(), codeCreated: c.isNewCode };
+        },
+        async save(name, rec) {
+          const ref = myDocs().doc(teacherKey(name));
+          const snap = await withTimeout(ref.get(), 15000);
+          const d = snap.exists ? snap.data() : null;
+          if (d && d.json && Number(d.updatedAt) > rec.updatedAt) return { newer: JSON.parse(d.json) };
+          await withTimeout(ref.set({ name, updatedAt: rec.updatedAt, json: JSON.stringify(rec), codeSalt: (d && d.codeSalt) || '', codeHash: (d && d.codeHash) || '' }), 15000);
+          return { newer: null };
+        },
+        async submit(name, row) {
+          const ref = db.collection('submissions').doc(uid);
+          const snap = await withTimeout(ref.get(), 15000);
+          if (!snap.exists && snap.metadata && snap.metadata.fromCache) throw new Error('offline');
+          const items = snap.exists && snap.data().itemsJson ? JSON.parse(snap.data().itemsJson) : {};
+          items[row.entryId] = row;
+          await withTimeout(ref.set({ teacher: name, updatedAt: Date.now(), itemsJson: JSON.stringify(items) }), 15000);
+        },
+        async listSubmissions() {
+          const snap = await withTimeout(db.collection('submissions').get(), 20000);
+          const rows = [];
+          snap.docs.forEach(s => {
+            const d = s.data();
+            try { Object.values(JSON.parse(d.itemsJson || '{}')).forEach(r => rows.push(r)); } catch (e) {}
+          });
+          return rows.sort((x, y) => (y.submittedAtMs || 0) - (x.submittedAtMs || 0));
+        },
+        async generate(prompt) {
+          if (!sample) throw new Error('unavailable');
+          return await sample.json(prompt, { modelTier: 'default' });
+        },
+        isOwner: async () => { try { return (await user.isOwner()) || false; } catch (e) { return false; } }
+      };
+    }
+
+    // ==================== SYNC ENGINE ====================
+    const Sync = {
+      backend: null, mode: 'detecting', canGenerate: false,
+      changeSeq: 0, savedSeq: 0, saving: false, dirty: false, dirtyTeacher: '',
+      timer: null, retryTimer: null, lastSavedAt: null, reconciled: {},
+      isOwner: false, ready: null
+    };
+    const isCloud = () => !!Sync.backend;
+
+    function setStatus(state, ms) {
+      const el = document.getElementById('sync-status');
+      const txt = document.getElementById('sync-text');
+      el.className = el.className.replace(/sync-\w+/g, '').trim() + ' sync-' + state;
+      const labels = {
+        detecting: 'מתחבר לענן…',
+        local: 'נשמר במכשיר בלבד',
+        pending: 'שינויים…',
+        saving: 'שומר בענן…',
+        saved: ms ? `נשמר בענן · ${timeHM(ms)}` : 'מסונכרן עם הענן',
+        error: 'לא נשמר בענן, ננסה שוב'
+      };
+      txt.textContent = labels[state] || '';
+    }
+
+    function markDirty() {
+      Sync.changeSeq++;
+      Sync.dirtyTeacher = currentTeacher;
+      if (Sync.mode === 'detecting') { Sync.dirty = true; setStatus('pending'); return; }
+      if (!isCloud()) { setStatus('local'); return; }
+      Sync.dirty = true;
+      setStatus('pending');
+      clearTimeout(Sync.timer);
+      Sync.timer = setTimeout(() => flushSave(), SAVE_DEBOUNCE_MS);
+    }
+
+    function scheduleRetry(fn) {
+      clearTimeout(Sync.retryTimer);
+      Sync.retryTimer = setTimeout(fn, RETRY_MS);
+    }
+
+    async function flushSave(opts) {
+      clearTimeout(Sync.timer);
+      const name = Sync.dirtyTeacher;
+      if (!isCloud() || !name || !Sync.dirty) return;
+      if (!Sync.reconciled[name]) return; // השמירה תתבצע בסוף הסנכרון הראשוני
+      if (Sync.saving) { Sync.timer = setTimeout(() => flushSave(), SAVE_DEBOUNCE_MS); return; }
+      Sync.saving = true;
+      setStatus('saving');
+      const seq = Sync.changeSeq;
+      const rec = getTeacherRecord(name);
+      if (!rec.updatedAt) rec.updatedAt = Date.now();
+      try {
+        const res = await Sync.backend.save(name, rec, opts);
+        Sync.saving = false;
+        clearTimeout(Sync.retryTimer);
+        if (res && res.newer) {
+          // מכשיר אחר שמר גרסה מאוחרת יותר: ממזגים ושומרים שוב
+          const merged = mergeRecords(normalizeRecord(res.newer), getTeacherRecord(name));
+          merged.updatedAt = Date.now();
+          applyRemoteRecord(name, merged);
+          Sync.changeSeq++;
+          Sync.timer = setTimeout(() => flushSave(), 200);
+          return;
+        }
+        Sync.lastSavedAt = Date.now();
+        Sync.savedSeq = seq;
+        if (Sync.changeSeq === seq) { Sync.dirty = false; setStatus('saved', Sync.lastSavedAt); }
+        else { setStatus('pending'); Sync.timer = setTimeout(() => flushSave(), SAVE_DEBOUNCE_MS); }
+      } catch (err) {
+        Sync.saving = false;
+        if (err && err.code === 'auth') { handleAuthLost(name); return; }
+        setStatus('error');
+        scheduleRetry(() => flushSave());
+      }
+    }
+
+    // הקוד של המורה אופס או שהטוקן לא תקף: חוזרים למסך הכניסה (העבודה נשמרת במכשיר)
+    function handleAuthLost(name) {
+      Session.clear(name);
+      Sync.reconciled[name] = false;
+      clearTimeout(Sync.retryTimer);
+      if (currentTeacher === name) {
+        switchTeacher(true);
+        document.getElementById('teacher-name-input').value = name;
+        showLoginError('צריך להתחבר מחדש עם הקוד האישי. העבודה שלך שמורה במכשיר ותישלח לענן אחרי הכניסה.');
+        document.getElementById('teacher-code-input').focus();
+      }
+    }
+
+    // השוואת חותמות זמן בכניסה ובחירת הגרסה העדכנית
+    async function reconcile(name) {
+      if (!isCloud() || !name) return;
+      try {
+        if (Sync.dirtyTeacher !== name || !Sync.dirty) setStatus('saving');
+        const res = await Sync.backend.login(name);
+        await reconcileWith(name, res.record);
+      } catch (err) {
+        if (err && err.code === 'auth') { handleAuthLost(name); return; }
+        setStatus('error');
+        scheduleRetry(() => reconcile(name));
+      }
+    }
+
+    async function reconcileWith(name, remoteRaw) {
+      {
+        const remote = remoteRaw ? normalizeRecord(remoteRaw) : null;
+        const hasLocal = !!getAllStore().teachers[name];
+        const local = getTeacherRecord(name);
+        Sync.reconciled[name] = true;
+        clearTimeout(Sync.retryTimer);
+
+        if (remote && remote.updatedAt > local.updatedAt) {
+          const merged = mergeRecords(remote, local);
+          applyRemoteRecord(name, merged, true);
+          if (recordSignature(merged) !== recordSignature(remote)) { Sync.dirtyTeacher = name; Sync.dirty = true; Sync.changeSeq++; flushSave(); }
+          else setStatus('saved', remote.updatedAt);
+        } else if (hasLocal && (!remote || local.updatedAt > remote.updatedAt)) {
+          const merged = remote ? mergeRecords(local, remote) : local;
+          if (!merged.updatedAt) merged.updatedAt = Date.now();
+          writeLocalRecord(name, merged);
+          if (name === currentTeacher) updateNotebookBadge();
+          Sync.dirtyTeacher = name; Sync.dirty = true; Sync.changeSeq++;
+          flushSave();
+        } else {
+          setStatus('saved', remote ? remote.updatedAt : null);
+          if (Sync.dirty && Sync.dirtyTeacher === name) flushSave();
+        }
+      }
+    }
+
+    function applyRemoteRecord(name, rec, announce) {
+      writeLocalRecord(name, rec);
+      if (name !== currentTeacher) return;
+      updateNotebookBadge();
+      const wizardVisible = !document.getElementById('wizard-screen').classList.contains('hidden');
+      if (rec.lastDraft) {
+        draft = { ...newDraft(), ...clone(rec.lastDraft) };
+        normalizeDraft();
+        if (wizardVisible) enterWorkspace(false);
+      }
+      if (announce) showToast('נטענה הגרסה העדכנית ביותר מהענן');
+    }
+
+    async function waitForClaude(ms) {
+      const start = Date.now();
+      while (Date.now() - start < ms) {
+        if (window.claude && typeof window.claude.use === 'function') return window.claude;
+        await new Promise(r => setTimeout(r, 100));
+      }
+      return null;
+    }
+
+    async function detectBackend() {
+      setStatus('detecting');
+      const api = await waitForClaude(SCRIPT_URL ? 300 : 1500);
+      let ownerCheck = null;
+      if (api) {
+        api.use('downloads').then(d => { downloadsApi = d; }).catch(() => {});
+        try {
+          const db = await withTimeout(api.use('db'), 20000);
+          const user = db ? await withTimeout(api.use('user'), 10000) : null;
+          const uid = user ? await withTimeout(user.id(), 10000) : null;
+          if (db && uid) {
+            let sample = null;
+            try { sample = await withTimeout(api.use('sample'), 10000); } catch (e) {}
+            Sync.backend = makeDbBackend(db, user, uid, sample);
+            ownerCheck = Sync.backend.isOwner;
+          }
+        } catch (e) {}
+      } else if (SCRIPT_URL) {
+        Sync.backend = makeScriptBackend();
+      }
+
+      Sync.mode = Sync.backend ? 'cloud' : 'local';
+      applyModeUI();
+
+      if (!Sync.backend) {
+        if (currentTeacher) setStatus('local');
+        return;
+      }
+
+      try { const p = await Sync.backend.ping(); Sync.canGenerate = !!p.generate; } catch (e) { Sync.canGenerate = false; }
+      applyModeUI();
+
+      if (ownerCheck && await ownerCheck()) {
+        Sync.isOwner = true;
+        document.getElementById('community-btn').classList.replace('hidden', 'flex');
+        applyModeUI();
+      }
+
+
+      if (currentTeacher) reconcile(currentTeacher);
+      else setStatus('saved');
+    }
+
+    function applyModeUI() {
+      const banner = document.getElementById('demo-banner');
+      const note = document.getElementById('login-storage-note');
+      if (Sync.mode === 'local') {
+        banner.classList.remove('hidden');
+        document.getElementById('demo-banner-text').textContent = SCRIPT_URL
+          ? 'אין חיבור לענן, ולכן התכנונים נשמרים רק בדפדפן הזה.'
+          : 'לא הוגדר חיבור לענן, ולכן התכנונים נשמרים רק בדפדפן הזה. לגיבוי אפשר להוריד אותם לקובץ.';
+        note.textContent = 'התכנונים נשמרים בדפדפן הזה בלבד. לגיבוי, השתמשי ב"הורדת התכנונים לקובץ".';
+      } else if (Sync.mode === 'cloud') {
+        banner.classList.add('hidden');
+        note.textContent = Sync.backend && Sync.backend.adminByCode
+          ? 'התכנונים נשמרים אוטומטית בענן וזמינים לך מכל מכשיר. צוות ההובלה של הקהילה יכול לצפות בהם.'
+          : 'התכנונים נשמרים אוטומטית בענן, וזמינים לך מכל מכשיר.';
+      }
+      const adminBtn = document.getElementById('admin-entry-btn');
+      const showAdmin = Sync.mode === 'cloud' && !!(Sync.backend.adminByCode || Sync.isOwner);
+      adminBtn.classList.toggle('hidden', !showAdmin);
+      adminBtn.classList.toggle('flex', showAdmin);
+      refreshIcons();
+    }
+
+    // שמירה אוטומטית בעזיבת הלשונית והתראת יציאה
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden' && Sync.dirty) flushSave({ keepalive: true });
+    });
+    window.addEventListener('beforeunload', (e) => {
+      if (isCloud() && Sync.dirty) { e.preventDefault(); e.returnValue = ''; }
+    });
+    window.addEventListener('online', () => { if (Sync.dirty) flushSave(); });
+
+    // ==================== CLIPBOARD & DOWNLOADS ====================
+    async function copyText(text, okMsg) {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+          showToast(okMsg); return true;
+        }
+      } catch (e) {}
+      try {
+        const temp = document.createElement('textarea');
+        temp.value = text; temp.setAttribute('readonly', '');
+        temp.style.position = 'fixed'; temp.style.opacity = '0';
+        document.body.appendChild(temp); temp.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(temp);
+        if (ok) { showToast(okMsg); return true; }
+      } catch (e) {}
+      showToast('לא ניתן היה להעתיק — סמני את הטקסט והעתיקי ידנית');
+      return false;
+    }
+
+    async function saveFile(filename, data, fallbackText) {
+      if (downloadsApi) {
+        try { await downloadsApi.save({ filename, data }); showToast('הקובץ נשמר'); return; }
+        catch (err) {
+          if (err && err.code === 'declined') { showToast('ההורדה בוטלה'); return; }
+          if (err && err.code === 'rate_limited') { showToast('נסי שוב בעוד רגע'); return; }
+        }
+      } else if (!window.claude) {
+        try {
+          const blob = new Blob([data], { type: filename.endsWith('.html') ? 'text/html;charset=utf-8' : filename.endsWith('.csv') ? 'text/csv;charset=utf-8' : 'text/plain;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 2000);
+          return;
+        } catch (e) {}
+      }
+      if (fallbackText) copyText(fallbackText, 'ההורדה אינה זמינה כאן — התוכן הועתק ללוח במקום');
+      else showToast('ההורדה אינה זמינה בתצוגה הזו');
+    }
+
+    // ==================== LOGIN ====================
+    function init() {
+      renderGrades();
+      renderSkills();
+
+      refreshIcons();
+      Sync.ready = detectBackend();
+    }
+
+    const cleanName = (s) => String(s || '').trim().replace(/\s+/g, ' ').slice(0, 80);
+
+    function showLoginError(msg) {
+      const el = document.getElementById('login-error');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+    }
+    function hideLoginError() { document.getElementById('login-error').classList.add('hidden'); }
+    function setLoginBusy(busy) {
+      const btn = document.getElementById('login-btn');
+      btn.disabled = busy;
+      document.getElementById('login-btn-text').textContent = busy ? 'בודקת…' : 'כניסה והתחלת תכנון';
+    }
+
+    const LOGIN_ERRORS = {
+      wrong_code: (d) => `הקוד לא נכון.${d && d.attemptsLeft != null ? ` נותרו ${d.attemptsLeft} ניסיונות.` : ''} ${Sync.backend && Sync.backend.adminByCode ? 'אם שכחת את הקוד, צוות ההובלה יכול לאפס אותו.' : 'בדקי שהשם כתוב בדיוק כמו בכניסה הקודמת.'}`,
+      locked: () => 'היו יותר מדי ניסיונות עם קוד שגוי. נסי שוב בעוד 10 דקות.',
+      bad_code: () => 'הקוד צריך להכיל לפחות 4 תווים.',
+      code_reset: () => 'הקוד שלך אופס על ידי צוות ההובלה. הקלידי עכשיו קוד חדש לבחירתך.',
+      missing_teacher: () => 'כתבי את שמך המלא.'
+    };
+
+    async function handleLogin(e) {
+      e.preventDefault();
+      const name = cleanName(document.getElementById('teacher-name-input').value);
+      if (!name) { showLoginError('כתבי את שמך המלא.'); document.getElementById('teacher-name-input').focus(); return; }
+      const code = document.getElementById('teacher-code-input').value;
+      if (!code) { showLoginError('הקלידי את הקוד האישי שלך. בכניסה הראשונה, בחרי קוד חדש.'); document.getElementById('teacher-code-input').focus(); return; }
+      if (code.length < 4) { showLoginError(LOGIN_ERRORS.bad_code()); document.getElementById('teacher-code-input').focus(); return; }
+      if (Sync.mode === 'detecting') {
+        setLoginBusy(true);
+        try { await Sync.ready; } finally { setLoginBusy(false); }
+      }
+      if (Sync.backend) return authLogin(name, code);
+      return localLogin(name, code);
+    }
+
+    // מצב הדגמה: הקוד נבדק מול מה שנשמר בדפדפן הזה
+    async function localLogin(name, code) {
+      try {
+        const c = await checkOrSetCode(LocalCodes.read()[name], code);
+        if (c.isNewCode) LocalCodes.write(name, { codeSalt: c.codeSalt, codeHash: c.codeHash });
+        document.getElementById('teacher-code-input').value = '';
+        openTeacher(name);
+        setStatus('local');
+        if (c.isNewCode) showToast('הקוד נשמר. מעכשיו נכנסים עם השם והקוד הזה');
+      } catch (err) {
+        showLoginError((LOGIN_ERRORS[err && err.code] || LOGIN_ERRORS.wrong_code)(err && err.data));
+      }
+    }
+
+    function openTeacher(name) {
+      currentTeacher = name;
+      const rec = getTeacherRecord(name);
+      draft = rec.lastDraft ? { ...newDraft(), ...clone(rec.lastDraft) } : newDraft(DEFAULT_GRADE, 'physical');
+      normalizeDraft();
+      enterWorkspace(false);
+    }
+
+    // כניסה עם שם + קוד אישי (מצב Apps Script)
+    async function authLogin(name, code) {
+      const token = Session.get(name);
+      setLoginBusy(true);
+      hideLoginError();
+      try {
+        const res = await Sync.backend.login(name, { code });
+        Session.set(name, res.token || 'ok');
+        document.getElementById('teacher-code-input').value = '';
+        openTeacher(name);
+        Sync.reconciled[name] = false;
+        setStatus('saving');
+        await reconcileWith(name, res.record);
+        if (res.isNew) showToast(`ברוכה הבאה, ${name}! זכרי את הקוד שבחרת, איתו נכנסים בכל פעם`);
+        else if (res.codeSet) showToast('הקוד נשמר. מעכשיו נכנסים עם השם והקוד הזה');
+      } catch (err) {
+        const c = err && err.code;
+        if (c === 'auth' || c === 'unknown_user') {
+          Session.clear(name);
+          document.getElementById('teacher-name-input').value = name;
+          showLoginError('צריך להקליד את הקוד האישי כדי להיכנס.');
+          document.getElementById('teacher-code-input').focus();
+        } else if (c && LOGIN_ERRORS[c]) {
+          showLoginError(LOGIN_ERRORS[c](err.data));
+          if (c === 'code_reset') Session.clear(name);
+        } else if (token) {
+          // אין רשת: עובדים מקומית עם המכשיר השמור, והסנכרון יתחדש לבד
+          openTeacher(name);
+          setStatus('error');
+          scheduleRetry(() => reconcile(name));
+          showToast('אין חיבור לשרת כרגע. עובדים במכשיר, והשמירה בענן תתחדש אוטומטית');
+        } else {
+          showLoginError('אין חיבור לשרת כרגע. בדקי את החיבור לאינטרנט ונסי שוב.');
+        }
+      } finally {
+        setLoginBusy(false);
+      }
+    }
+
+    function enterWorkspace(fromLink) {
+      document.getElementById('login-screen').classList.add('hidden');
+      document.getElementById('wizard-screen').classList.remove('hidden');
+      const topActions = document.getElementById('topbar-actions');
+      topActions.classList.remove('hidden');
+      topActions.classList.add('flex');
+      document.getElementById('topbar-teacher-name').textContent = currentTeacher;
+
+      document.getElementById('subject-input').value = draft.subject || '';
+      document.getElementById('topic-input').value = draft.topic || '';
+      document.getElementById('friction-input').value = draft.friction || '';
+      renderGrades();
+      renderSkills();
+      updateNotebookBadge();
+
+      const hasSkills = draft.skillIds && draft.skillIds.length > 0;
+      if ((fromLink || draft.selectedOptionIndex !== null) && draft.options && draft.options.length > 0) {
+        renderStep5(); goToStep(5);
+      } else if (hasSkills && draft.friction) {
+        generateScaffoldOptions(); goToStep(4);
+      } else if (hasSkills) {
+        renderFrictionChips(); goToStep(3);
+      } else {
+        goToStep(1);
+      }
+    }
+
+    function switchTeacher() {
+      if (Sync.dirty) flushSave();
+      currentTeacher = '';
+      document.getElementById('wizard-screen').classList.add('hidden');
+      const topActions = document.getElementById('topbar-actions');
+      topActions.classList.add('hidden');
+      topActions.classList.remove('flex');
+      document.getElementById('admin-screen').classList.add('hidden');
+      document.getElementById('login-screen').classList.remove('hidden');
+      document.getElementById('teacher-name-input').value = '';
+      document.getElementById('teacher-code-input').value = '';
+      hideLoginError();
+    }
+
+    // ==================== STEPS ====================
+    function goToStep(step) {
+      if (step === 5 && (!draft.options || draft.options.length === 0 || draft.selectedOptionIndex === null)) {
+        if (draft.options && draft.options.length) { showToast('בחרי קודם כלי עזר בשלב 4'); step = 4; }
+        else step = draft.skillIds.length ? (draft.friction ? 4 : 3) : 1;
+      }
+      if (step === 4 && (!draft.options || draft.options.length === 0)) {
+        if (draft.skillIds.length && draft.friction) generateScaffoldOptions();
+        else step = draft.skillIds.length ? 3 : (draft.topic ? 2 : 1);
+      }
+      if (step === 4) renderScaffoldCards();
+      if (step === 3) renderFrictionChips();
+      if (step === 5) renderStep5();
+      currentStep = step;
+      document.querySelectorAll('.step-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`step-${step}`).classList.remove('hidden');
+      document.getElementById('progress-line').style.width = `${((step - 1) / 4) * 88}%`;
+
+      document.querySelectorAll('.step-dot').forEach(dot => {
+        const s = Number(dot.dataset.step);
+        const circle = dot.querySelector('span:first-child');
+        const label = dot.querySelector('span:last-child');
+        dot.setAttribute('aria-current', s === step ? 'step' : 'false');
+        const base = 'w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold border-2 transition ';
+        const lbase = 'text-[12px] sm:text-[13px] leading-tight text-center ';
+        if (s < step) {
+          circle.className = base + 'border-brand-royal bg-brand-royal text-white';
+          label.className = lbase + 'font-semibold text-brand-royal';
+        } else if (s === step) {
+          circle.className = base + 'border-brand-royal bg-white text-brand-royal ring-4 ring-brand-royal/15';
+          label.className = lbase + 'font-bold text-ink';
+        } else {
+          circle.className = base + 'border-slate-200 bg-white text-muted';
+          label.className = lbase + 'font-medium text-muted';
+        }
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      refreshIcons();
+    }
+
+    function updateDraftState() {
+      const subject = document.getElementById('subject-input').value;
+      const topic = document.getElementById('topic-input').value;
+      if (subject !== draft.subject || topic !== draft.topic) invalidateOptions();
+      draft.subject = subject;
+      draft.topic = topic;
+      persistTeacherData();
+    }
+
+    function renderGrades() {
+      const container = document.getElementById('grade-options');
+      container.innerHTML = GRADES.map(g => {
+        const active = draft.gradeId === g.id;
+        return `
+          <button type="button" onclick="selectGrade('${g.id}')" aria-pressed="${active}" aria-label="${g.label}" class="min-h-[52px] py-2 px-1 rounded-2xl border text-center transition cursor-pointer ${
+            active ? 'border-brand-royal bg-brand-soft text-brand-indigo font-bold shadow-sm ring-2 ring-brand-royal/20' : 'border-line bg-white hover:border-slate-300 text-ink font-medium'
+          }">
+            <span class="block text-[12px] text-muted leading-none mb-1">כיתה</span>
+            <span class="block text-lg leading-none font-display">${g.short}</span>
+          </button>`;
+      }).join('');
+
+      const legacy = LEGACY_GRADES.find(g => g.id === draft.gradeId);
+      const activeGrade = getGrade(draft.gradeId);
+      // ההסבר מופיע רק כשיש מה להחליט בו: בחירה בין כלי פיזי ל-AI (ז'–ח'), או תכנון ישן עם שכבות משולבות
+      const hintText = (legacy ? `התכנון הזה נשמר בעבר עבור ${legacy.label}. בחרי כיתה אחת כדי לעדכן. ` : '') + (activeGrade.canChooseAI ? activeGrade.hint : '');
+      const hintEl = document.getElementById('grade-policy-hint');
+      hintEl.classList.toggle('hidden', !hintText);
+      hintEl.innerHTML = hintText ? `
+        <i data-lucide="info" class="w-4 h-4 text-brand-royal shrink-0 mt-1"></i>
+        <span>${esc(hintText)}</span>` : '';
+
+      const zhBox = document.getElementById('zh-ai-choice-box');
+      if (activeGrade.canChooseAI) { zhBox.classList.remove('hidden'); updateWorkModeButtons(); }
+      else { draft.workMode = 'physical'; zhBox.classList.add('hidden'); }
+      refreshIcons();
+    }
+
+    function updateWorkModeButtons() {
+      const btnPhys = document.getElementById('btn-mode-physical');
+      const btnAi = document.getElementById('btn-mode-ai');
+      const on = 'p-3 rounded-xl border-2 border-brand-royal bg-white text-brand-indigo text-right transition cursor-pointer flex items-start gap-2.5 shadow-sm';
+      const off = 'p-3 rounded-xl border border-indigo-200/70 bg-white/60 text-slate-600 hover:bg-white text-right transition cursor-pointer flex items-start gap-2.5';
+      btnAi.className = draft.workMode === 'ai' ? on : off;
+      btnPhys.className = draft.workMode === 'ai' ? off : on;
+      btnAi.setAttribute('aria-pressed', draft.workMode === 'ai');
+      btnPhys.setAttribute('aria-pressed', draft.workMode !== 'ai');
+    }
+
+    function invalidateOptions() {
+      draft.options = [];
+      draft.selectedOptionIndex = null;
+      draft.generatedOption = null;
+    }
+
+    function selectGrade(id) {
+      if (draft.gradeId !== id) invalidateOptions();
+      draft.gradeId = id;
+      if (!getGrade(id).canChooseAI) draft.workMode = 'physical';
+      renderGrades();
+      persistTeacherData();
+    }
+
+    function selectWorkMode(mode) {
+      if (draft.workMode !== mode) invalidateOptions();
+      draft.workMode = mode;
+      updateWorkModeButtons();
+      persistTeacherData();
+    }
+
+    function validateStep1() {
+      const topic = document.getElementById('topic-input').value.trim();
+      if (!topic) {
+        showToast('כתבי בקצרה את נושא השיעור');
+        document.getElementById('topic-input').focus();
+        return;
+      }
+      draft.subject = document.getElementById('subject-input').value.trim();
+      draft.topic = topic;
+      persistTeacherData();
+      goToStep(2);
+    }
+
+    function getSelectedSkills() {
+      const ids = Array.isArray(draft.skillIds) ? draft.skillIds : [];
+      return SKILLS.filter(s => ids.includes(s.id));
+    }
+
+    function renderSkills() {
+      const container = document.getElementById('skills-clusters-container');
+      const selectedIds = Array.isArray(draft.skillIds) ? draft.skillIds : [];
+      container.innerHTML = CLUSTERS.map(cluster => `
+        <div class="bg-slate-50/70 border border-slate-200/80 rounded-2xl p-4">
+          <div class="mb-3">
+            <h3 class="font-bold text-base text-brand-indigo">${cluster.title}</h3>
+            <p class="text-sm text-muted">${cluster.subtitle}</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+            ${SKILLS.filter(s => s.cluster === cluster.id).map(skill => {
+              const active = selectedIds.includes(skill.id);
+              return `
+                <button type="button" onclick="toggleSkill('${skill.id}')" aria-pressed="${active}" class="text-right p-4 rounded-2xl border transition flex flex-col justify-start cursor-pointer ${
+                  active ? 'border-brand-royal bg-white ring-2 ring-brand-royal/25 shadow-sm' : 'border-line bg-white hover:border-brand-border'
+                }">
+                  <div class="flex items-center justify-between gap-2 mb-1.5 w-full">
+                    <div class="flex items-center gap-2">
+                      <div class="w-8 h-8 rounded-xl flex items-center justify-center shrink-0 ${active ? 'bg-brand-royal text-white' : 'bg-brand-soft text-brand-indigo'}">
+                        <i data-lucide="${skill.icon}" class="w-4 h-4"></i>
+                      </div>
+                      <div class="font-bold text-base text-ink leading-tight">${skill.title}</div>
+                    </div>
+                    <span class="w-6 h-6 rounded-full border flex items-center justify-center shrink-0 ${active ? 'bg-brand-royal border-brand-royal text-white' : 'border-slate-300 text-transparent'}">
+                      <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                    </span>
+                  </div>
+                  <p class="text-sm text-muted leading-snug">${skill.classroomLook}</p>
+                </button>`;
+            }).join('')}
+          </div>
+        </div>`).join('');
+      refreshIcons();
+    }
+
+    function toggleSkill(id) {
+      const idx = draft.skillIds.indexOf(id);
+      if (idx >= 0) draft.skillIds.splice(idx, 1); else draft.skillIds.push(id);
+      invalidateOptions();
+      renderSkills();
+      persistTeacherData();
+    }
+
+    function validateStep2() {
+      if (!draft.skillIds || draft.skillIds.length === 0) { showToast('בחרי לפחות מיומנות אחת כדי להמשיך'); return; }
+      goToStep(3);
+    }
+
+    // ==================== FRICTIONS (STEP 3) ====================
+    function getAvailableFrictionsForSelectedSkills() {
+      const selected = getSelectedSkills();
+      const skillsToUse = selected.length > 0 ? selected : [SKILLS[0]];
+      const isAiMode = draft.workMode === 'ai';
+      const combined = [];
+      skillsToUse.forEach(s => s.frictions.forEach(f => {
+        if ((isAiMode || !f.includes('AI')) && !combined.includes(f)) combined.push(f);
+      }));
+      return combined;
+    }
+
+    function renderFrictionChips() {
+      const box = document.getElementById('friction-chips');
+      box.innerHTML = getAvailableFrictionsForSelectedSkills().map(text => {
+        const isSelected = (draft.selectedFrictions || []).includes(text);
+        return `
+          <button type="button" data-friction="${esc(text)}" onclick="toggleFrictionChip(this.dataset.friction)" aria-pressed="${isSelected}"
+            class="text-right text-sm px-4 py-2.5 rounded-2xl border transition cursor-pointer flex items-center gap-2 ${
+              isSelected ? 'bg-brand-royal text-white border-brand-royal font-semibold shadow-sm' : 'bg-slate-50 hover:bg-brand-soft hover:text-brand-indigo text-slate-700 border-slate-200/90'
+            }">
+            <i data-lucide="${isSelected ? 'check' : 'plus'}" class="w-4 h-4 shrink-0"></i>
+            <span>${esc(text)}</span>
+          </button>`;
+      }).join('');
+      refreshIcons();
+    }
+
+    function toggleFrictionChip(text) {
+      const textarea = document.getElementById('friction-input');
+      let currentVal = textarea.value.trim();
+      const idx = draft.selectedFrictions.indexOf(text);
+      if (idx >= 0) {
+        draft.selectedFrictions.splice(idx, 1);
+        currentVal = currentVal.split(/\s*[•\n]\s*/).map(p => p.trim()).filter(p => p && p !== text).join(' • ');
+      } else {
+        draft.selectedFrictions.push(text);
+        currentVal = currentVal ? `${currentVal} • ${text}` : text;
+      }
+      textarea.value = currentVal;
+      draft.friction = currentVal;
+      invalidateOptions();
+      renderFrictionChips();
+      persistTeacherData();
+    }
+
+    function syncChipsFromTextarea() {
+      const val = document.getElementById('friction-input').value;
+      draft.friction = val;
+      draft.selectedFrictions = getAvailableFrictionsForSelectedSkills().filter(f => val.includes(f));
+      invalidateOptions();
+      renderFrictionChips();
+      persistTeacherData();
+    }
+
+    function validateStep3() {
+      const val = document.getElementById('friction-input').value.trim();
+      if (!val) {
+        showToast('בחרי לפחות קושי אחד או כתבי מה קורה בכיתה');
+        document.getElementById('friction-input').focus();
+        return;
+      }
+      draft.friction = val;
+      generateScaffoldOptions();
+      persistTeacherData();
+      goToStep(4);
+    }
+
+    // ==================== STEP 4: SCAFFOLD CARDS ====================
+    function lessonContext() {
+      const selected = getSelectedSkills();
+      const primarySkill = selected[0] || SKILLS[0];
+      const grade = getGrade(draft.gradeId);
+      return {
+        selected, primarySkill, grade,
+        skillsTitle: selected.map(s => s.title).join(' + ') || primarySkill.title,
+        base: primarySkill.matrix[grade.col] || primarySkill.matrix.bc,
+        isAiMode: grade.canChooseAI && draft.workMode === 'ai',
+        contextLabel: draft.subject ? `${draft.subject} (${draft.topic})` : draft.topic
+      };
+    }
+
+    function generateScaffoldOptions() {
+      const { grade, skillsTitle, base, isAiMode, contextLabel } = lessonContext();
+      if (isAiMode) {
+        draft.options = [
+          {
+            cardTheme: 'ref-card-indigo', isAiFriction: true, title: `טיוטה שלי לפני ה-AI`,
+            mechanic: `התלמיד כותב ניסיון ראשוני לבד בנושא "${contextLabel}" לפני פתיחת הצ'אט, ומתעד מה שיפר בעקבות המשוב.`,
+            goal: `${base.goal} (תוך שילוב מבוקר של AI)`,
+            steps: ['שלב 1 (בלי AI): כותבים במחברת את הטענה הראשונית והנתונים שמצאתי לבד', 'שלב 2 (מול AI): מבקשים מה-AI להציע טענת נגד או נקודה לבדיקה בלבד', 'שלב 3 (אני מסכם): משלבים את התשובה הסופית במילים שלי ומסמנים מה תיקנתי'],
+            starter: '"לפני שפניתי ל-AI כתבתי ש..., בעקבות המשוב הוספתי/תיקנתי את..."',
+            check: 'האם רואים את ההבדל בין הטיוטה הראשונית שלי לבין התשובה הסופית?'
+          },
+          {
+            cardTheme: 'ref-card-magenta', isAiFriction: true, title: `בוט סוקרטי / בלש טעויות`,
+            mechanic: `הבוט מוגדר לשאול שאלות המשך או להציג טענה חלקית שעל התלמיד לבדוק, לתקן ולבסס.`,
+            goal: `${base.goal} (דרך בדיקה ביקורתית של תשובת המכונה)`,
+            steps: ['שלב 1: נכנסים לבוט שהמורה הגדירה ומציגים את העמדה הראשונית שלי', 'שלב 2: קוראים את שאלת הנגד או הטענה של הבוט ובודקים אותה מול החומר', 'שלב 3: כותבים במחברת ב-3 משפטים מה גיליתי ואיך הפרכתי או דייקתי את הבוט'],
+            starter: '"המכונה טענה ש..., אך בבדיקה בחומר גיליתי ש..."',
+            check: 'האם אני יכול להסביר את המסקנה בעל-פה בלי להסתכל במסך?'
+          },
+          {
+            cardTheme: 'ref-card-graphite', isAiFriction: true, title: `טבלת שקיפות: מה שלי ומה של המכונה`,
+            mechanic: `דף עבודה מחולק ל-3 עמודות ברורות שמלוות את התלמיד שלב-אחר-שלב ומונעות העתק-הדבק.`,
+            goal: `${base.goal} (תוך הפרדה ברורה בין החשיבה שלי לעזרת המכונה)`,
+            steps: ['עמודה 1 (אני לבד): כותב את העמדה שלי, הנימוק והנתונים לפני פתיחת ה-AI', 'עמודה 2 (עזרת ה-AI): רושם איזו שאלה שאלתי את ה-AI ואיזה רעיון או טענת נגד קיבלתי ממנו', 'עמודה 3 (התוצר הסופי שלי): מנסח במילים שלי את התשובה המלאה ומשלב נתון מפריך'],
+            starter: 'טבלת 3 עמודות: 1. מה כתבתי לבד | 2. מה לקחתי מה-AI ולמה | 3. הניסוח הסופי שלי',
+            check: 'האם עמודה 1 מולאה לפני הפנייה ל-AI, והניסוח בעמודה 3 כתוב במילים שלי?'
+          }
+        ];
+      } else {
+        draft.options = [
+          {
+            cardTheme: 'ref-card-graphite', isAiFriction: false, title: `כרטיסיית צעדים: ${skillsTitle}`,
+            mechanic: `כרטיסייה מובנית לעבודה מול "${contextLabel}" עם מטרה ברורה, 3 צעדי עבודה ובדיקה עצמית.`,
+            goal: base.goal, steps: base.steps, starter: base.starter, check: base.check
+          },
+          {
+            cardTheme: 'ref-card-indigo', isAiFriction: false, title: `כרטיסיית עבודה בזוגות`,
+            mechanic: `התלמידים עובדים על "${contextLabel}" לפי הכרטיסייה ומתייעצים עם חבר לשולחן לפני פנייה למורה.`,
+            goal: base.goal,
+            steps: ['מבצעים צעד ראשון לבד לפי הכרטיסייה', 'מתייעצים עם חבר לשולחן ומשווים תשובות', 'משלימים את תבנית המשפט ובודקים בצ\'ק-ליסט'],
+            starter: base.starter, check: base.check
+          },
+          {
+            cardTheme: 'ref-card-magenta', isAiFriction: false, title: `כרטיסיית כיס "עצור וחשוב"`,
+            mechanic: `עזר קצר לשולחן שנותן מענה ישיר לקושי שציינת: "${draft.friction}".`,
+            goal: base.goal,
+            steps: ['עוצרים בנקודת הקושי ומציצים בכרטיסייה', 'משלימים את תבנית המשפט במחברת', 'מסמנים V בבדיקה העצמית'],
+            starter: base.starter, check: base.check
+          }
+        ];
+      }
+      if (draft.generatedOption) draft.options.push(draft.generatedOption);
+      if (draft.selectedOptionIndex !== null && draft.selectedOptionIndex >= draft.options.length) draft.selectedOptionIndex = null;
+      renderScaffoldCards();
+    }
+
+    function renderScaffoldCards() {
+      const { grade, skillsTitle, isAiMode } = lessonContext();
+      if (isAiMode) {
+        document.getElementById('step4-title').textContent = `בחרי כלי עזר למשימת AI (${skillsTitle})`;
+        document.getElementById('step4-subtitle').textContent = `ב${grade.label} התלמידים נעזרים ב-AI תוך שמירה על חשיבה עצמאית ובדיקה של התוצר.`;
+      } else {
+        document.getElementById('step4-title').textContent = `בחרי כלי עזר (פיגום) לתרגול "${skillsTitle}"`;
+        document.getElementById('step4-subtitle').textContent = `הסבר פשוט וברור שיעזור לתלמידי ${grade.label} להתחיל לבד ולהתקדם שלב-אחר-שלב.`;
+      }
+      const grid = document.getElementById('scaffolds-cards-grid');
+      grid.classList.toggle('lg:grid-cols-3', (draft.options || []).length !== 4);
+      grid.innerHTML = (draft.options || []).map((opt, idx) => {
+        const chosen = draft.selectedOptionIndex === idx;
+        return `
+        <div class="rounded-[24px] border ${chosen ? 'border-brand-royal ring-2 ring-brand-royal/30' : 'border-line'} bg-white shadow-card overflow-hidden flex flex-col justify-between transition hover:-translate-y-1">
+          <div>
+            <div class="${esc(opt.cardTheme || 'ref-card-teal')} p-4 text-white">
+              ${opt.generated ? '<span class="inline-flex items-center gap-1 text-[12px] font-semibold bg-white/20 px-2 py-0.5 rounded-full mb-1.5">הופקה בענן</span>' : ''}
+              <h3 class="font-bold text-lg leading-snug">${esc(opt.title)}</h3>
+            </div>
+            <div class="p-4 text-sm text-slate-600 space-y-3">
+              <p class="leading-relaxed">${esc(opt.mechanic)}</p>
+              <div class="bg-slate-50 rounded-xl p-3 border border-slate-100">
+                <span class="font-bold text-ink block mb-0.5">דוגמה מתוך הכרטיסייה:</span>
+                <span class="text-brand-indigo font-medium">${esc(opt.starter)}</span>
+              </div>
+            </div>
+          </div>
+          <div class="p-4 pt-0">
+            <button type="button" onclick="chooseScaffold(${idx})" class="w-full pill-gradient text-white font-semibold py-3 px-4 rounded-full text-sm transition cursor-pointer">
+              ${chosen ? 'נבחרה ✓ המשך' : 'בחירה בהתנסות זו'}
+            </button>
+          </div>
+        </div>`;
+      }).join('');
+      refreshIcons();
+    }
+
+    function chooseScaffold(index) {
+      draft.selectedOptionIndex = index;
+      if (!draft.id) draft.id = 'inq_' + Date.now();
+      persistTeacherData();
+      goToStep(5);
+    }
+
+    // ==================== STEP 5 ====================
+    function getChosen() {
+      return draft.options[draft.selectedOptionIndex] || draft.options[0];
+    }
+
+    // השאלה המנחה בשפת "השקפה": הקשר בין המהלך של המורה (כלי העזר) לשינוי הנצפה אצל הלומדים
+    function inquiryQuestion(chosen) {
+      const { grade, selected } = lessonContext();
+      const names = selected.map(s => `"${s.title}"`);
+      const skillPart = names.length > 1
+        ? `את המיומנויות ${names.slice(0, -1).join(', ')} ו${names[names.length - 1]}`
+        : `את המיומנות ${names[0] || ''}`;
+      const parts = String(draft.friction || '').split(/\s*[•\n]\s*/).map(p => p.trim().replace(/[.!?]+$/, '')).filter(Boolean);
+      const quoted = parts.map(p => `"${p}"`);
+      const frictionPart = !parts.length ? ''
+        : parts.length === 1
+          ? `, ומסייע להם להתגבר על הקושי שזיהיתי בכיתה (${quoted[0]})`
+          : `, ומסייע להם להתגבר על הקשיים שזיהיתי בכיתה (${quoted.slice(0, -1).join(', ')} ו${quoted[quoted.length - 1]})`;
+      const aiPart = chosen.isAiFriction ? ' בעבודה לצד כלי AI' : '';
+      const topic = draft.topic ? ` בשיעור על "${draft.topic}"` : '';
+      return `כיצד השימוש שלי ב"${chosen.title}"${topic} מקדם אצל תלמידי ${grade.label} ${skillPart}${aiPart}${frictionPart}?`;
+    }
+
+    function renderStep5() {
+      const { grade, skillsTitle } = lessonContext();
+      const chosen = getChosen();
+      if (!chosen) return;
+
+      document.getElementById('summary-badges').innerHTML = `
+        <span class="bg-brand-soft text-brand-indigo text-[13px] font-semibold px-3 py-1 rounded-full">${esc(grade.label)}</span>
+        ${draft.subject ? `<span class="bg-purple-50 text-purple-800 text-[13px] font-semibold px-3 py-1 rounded-full">${esc(draft.subject)}</span>` : ''}
+        <span class="bg-sky-50 text-sky-800 text-[13px] font-semibold px-3 py-1 rounded-full">${esc(skillsTitle)}</span>
+        <span class="bg-slate-100 text-slate-700 text-[13px] font-medium px-3 py-1 rounded-full">${esc(draft.topic)}</span>`;
+
+      document.getElementById('summary-scaffold-title').textContent = chosen.title;
+      document.getElementById('summary-scaffold-details').innerHTML = `
+        <div><strong>🎯 מטרה בשפת התלמיד:</strong> ${esc(chosen.goal)}</div>
+        <div>
+          <strong>👣 צעדי עבודה:</strong>
+          <ol class="list-decimal list-inside mr-2 mt-1 space-y-1 text-slate-700">
+            ${chosen.steps.map(st => `<li>${esc(st)}</li>`).join('')}
+          </ol>
+        </div>
+        <div><strong>💬 תבנית / עזר:</strong> <span class="text-brand-indigo font-semibold">${esc(chosen.starter)}</span></div>
+        <div><strong>✅ בדיקה עצמית:</strong> ${esc(chosen.check)}</div>`;
+
+      document.getElementById('summary-inquiry-question').textContent = inquiryQuestion(chosen);
+      document.getElementById('reflection-notes').value = draft.reflection || '';
+
+      let promptText;
+      if (chosen.isAiFriction) {
+        promptText = `צור עבורי דף עבודה מובנה ומעוצב לתלמידי ${grade.label} ${draft.subject ? `במקצוע ${draft.subject}` : ''} בנושא "${draft.topic}", המטפח את המיומנות: ${skillsTitle} תוך מניעת העתק-הדבק.
+כלי העזר שנבחר: ${chosen.title}
+1. מטרה בשפת התלמיד: ${chosen.goal}
+2. צעדי עבודה ברורים (כולל טבלה/מסגרת למילוי עצמאי לפני הפנייה ל-AI):
+${chosen.steps.map(s => `   - ${s}`).join('\n')}
+3. תבנית שקיפות: ${chosen.starter}
+4. בדיקה עצמית: ${chosen.check}
+בנוסף, כתוב הנחיית מערכת קצרה לבוט כיתתי שמונעת מתן תשובות מוכנות ומגיבה רק בשאלות מכוונות.`;
+      } else {
+        promptText = `צור עבורי כרטיסיית עבודה פיזית מוכנה להדפסה (ללא מסכים לתלמידים) להתנסות בשיעור.
+כיתה: ${grade.label} | ${draft.subject ? `מקצוע: ${draft.subject} | ` : ''}נושא: "${draft.topic}"
+מיומנות: ${skillsTitle} | קושי בכיתה: ${draft.friction}
+1. מטרה בשפת התלמיד: ${chosen.goal}
+2. 3 צעדי עבודה קצרים${grade.col === 'a' ? ' (כולל אייקונים ויזואליים וסרגל חייכנים וכוכבים בסוף)' : ''}.
+3. תבנית משפט להשלמה: ${chosen.starter}
+4. בדיקה עצמית: ${chosen.check}
+הוסף 3 שאלות מנחות למורה שמחזירות תלמיד שנתקע להיעזר בכרטיסייה ובחבר לשולחן.`;
+      }
+      document.getElementById('generated-prompt').value = promptText;
+    }
+
+    let communityRows = [];
+    // תכנון שמור של מורה -> שורה במסך הבקרה (אותם חישובים כמו במסך של המורה)
+    function planRow(teacher, entry) {
+      const saved = draft;
+      try {
+        draft = { ...newDraft(), ...clone(entry) };
+        normalizeDraft();
+        const chosen = draft.options[draft.selectedOptionIndex];
+        if (!chosen) return null;
+        const { grade, skillsTitle, isAiMode } = lessonContext();
+        const t = Number(entry.savedAt) || Number(String(entry.id || '').replace('inq_', '')) || 0;
+        return {
+          entryId: draft.id, submittedAtMs: t, submittedAt: t ? dateTime(t) : (entry.updatedAt || ''),
+          teacher, grade: grade.label, subject: draft.subject || '', topic: draft.topic || '',
+          skills: skillsTitle, friction: draft.friction || '',
+          workMode: isAiMode ? 'משימה עם AI' : 'כלי עזר פיזי',
+          scaffold: chosen.title, goal: chosen.goal, steps: (chosen.steps || []).join(' | '),
+          starter: chosen.starter, check: chosen.check,
+          inquiryQuestion: inquiryQuestion(chosen), reflection: draft.reflection || ''
+        };
+      } catch (e) { return null; } finally { draft = saved; }
+    }
+    function plansToRows(plans) {
+      const rows = [];
+      (plans || []).forEach(p => {
+        let rec;
+        try { rec = typeof p.json === 'string' ? JSON.parse(p.json) : p.record; } catch (e) { return; }
+        rec = normalizeRecord(rec || {});
+        rec.entries.forEach(en => { const r = planRow(p.teacher, en); if (r) rows.push(r); });
+      });
+      return rows;
+    }
+
+    const COMMUNITY_COLS = [
+      ['submittedAt', 'עודכן'], ['teacher', 'מורה'], ['grade', 'כיתה'], ['subject', 'מקצוע'], ['topic', 'נושא'],
+      ['skills', 'מיומנות'], ['friction', 'הקושי בכיתה'], ['workMode', 'אופן עבודה'], ['scaffold', 'כלי העזר'],
+      ['goal', 'מטרה'], ['steps', 'צעדים'], ['starter', 'תבנית'], ['check', 'בדיקה עצמית'],
+      ['inquiryQuestion', 'השאלה המנחה'], ['reflection', 'מה ראיתי בכיתה']
+    ];
+
+    // ==================== ADMIN DASHBOARD ====================
+    let adminCode = '';
+    let adminData = null;
+    let adminReturn = 'login';
+
+    async function openAdminEntry() {
+      if (!isCloud() || !(Sync.backend.adminByCode || Sync.isOwner)) return;
+      if (adminCode) { showAdmin(false); return; }
+      document.getElementById('admin-error').classList.add('hidden');
+      document.getElementById('admin-code-input').value = '';
+      const hint = document.getElementById('admin-hint');
+      hint.classList.add('hidden');
+      document.getElementById('admin-modal').classList.remove('hidden');
+      refreshIcons();
+      setTimeout(() => document.getElementById('admin-code-input').focus(), 60);
+      if (Sync.backend.adminGateExists) {
+        try {
+          if (!(await Sync.backend.adminGateExists())) {
+            hint.textContent = 'זו הכניסה הראשונה: בחרי סיסמה ייעודית למסך הבקרה (לפחות 6 תווים). מעכשיו ייכנסו רק איתה.';
+            hint.classList.remove('hidden');
+          }
+        } catch (e) {}
+      }
+    }
+    function closeAdminModal() { document.getElementById('admin-modal').classList.add('hidden'); }
+
+    const ADMIN_ERRORS = {
+      wrong_code: 'הסיסמה לא נכונה.',
+      bad_code: 'הסיסמה קצרה מדי.',
+      admin_short: 'בחרי סיסמה של 6 תווים לפחות.',
+      not_admin: 'מסך הבקרה זמין רק לצוות ההובלה.',
+      locked: 'היו יותר מדי ניסיונות. נסי שוב בעוד 10 דקות.',
+      admin_not_configured: 'סיסמת מסך הבקרה עוד לא הוגדרה. החליפי את ADMIN_CODE בקובץ Code.gs ופרסי גרסה חדשה.'
+    };
+
+    async function submitAdminCode(e) {
+      e.preventDefault();
+      const code = document.getElementById('admin-code-input').value;
+      const err = document.getElementById('admin-error');
+      if (!code) return;
+      const btn = document.getElementById('admin-submit-btn');
+      btn.disabled = true;
+      document.getElementById('admin-submit-text').textContent = 'בודקת…';
+      err.classList.add('hidden');
+      try {
+        adminData = await Sync.backend.adminOverview(code);
+        adminCode = code;
+        closeAdminModal();
+        showAdmin(true);
+        if (adminData.codeCreated) showToast('הסיסמה נשמרה. מעכשיו נכנסים למסך הבקרה רק איתה');
+      } catch (ex) {
+        err.textContent = ADMIN_ERRORS[ex && ex.code] || 'אין חיבור לשרת כרגע. נסי שוב בעוד רגע.';
+        err.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        document.getElementById('admin-submit-text').textContent = 'כניסה למסך הבקרה';
+      }
+    }
+
+    function showAdmin(hasData) {
+      if (document.getElementById('admin-screen').classList.contains('hidden')) {
+        adminReturn = currentTeacher ? 'wizard' : 'login';
+      }
+      ['login-screen', 'wizard-screen'].forEach(id => document.getElementById(id).classList.add('hidden'));
+      const top = document.getElementById('topbar-actions');
+      top.classList.add('hidden'); top.classList.remove('flex');
+      document.getElementById('admin-screen').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (hasData && adminData) renderAdmin(); else loadAdmin();
+    }
+
+    async function loadAdmin() {
+      document.getElementById('admin-updated').textContent = 'טוען נתונים…';
+      try {
+        adminData = await Sync.backend.adminOverview(adminCode);
+        renderAdmin();
+      } catch (ex) {
+        if (ex && (ex.code === 'wrong_code' || ex.code === 'admin_not_configured')) {
+          adminCode = '';
+          closeAdmin();
+          showToast('צריך להקליד שוב את סיסמת מסך הבקרה');
+          return;
+        }
+        document.getElementById('admin-updated').textContent = 'לא ניתן היה לטעון את הנתונים. נסי "רענון" בעוד רגע.';
+      }
+    }
+
+    function closeAdmin() {
+      adminCode = '';
+      adminData = null;
+      document.getElementById('admin-screen').classList.add('hidden');
+      if (adminReturn === 'wizard' && currentTeacher) {
+        document.getElementById('wizard-screen').classList.remove('hidden');
+        const top = document.getElementById('topbar-actions');
+        top.classList.remove('hidden'); top.classList.add('flex');
+      } else {
+        document.getElementById('login-screen').classList.remove('hidden');
+      }
+      window.scrollTo({ top: 0 });
+    }
+
+    function barRows(counts, emptyText) {
+      const entries = counts.filter(c => c[1] > 0);
+      if (!entries.length) return `<p class="text-sm text-muted">${emptyText}</p>`;
+      const max = Math.max(...entries.map(c => c[1]));
+      return entries.map(([label, n]) => `
+        <div class="gc-bar"><span class="truncate" title="${esc(label)}">${esc(label)}</span>
+          <div class="gc-bar-track"><div class="gc-bar-fill" style="width:${Math.max(4, Math.round(n / max * 100))}%"></div></div>
+          <span class="gc-bar-val">${n}</span></div>`).join('');
+    }
+
+    function renderAdmin() {
+      const d = adminData;
+      const subs = (d.submissions || []).slice().sort((a, b) => (b.submittedAtMs || 0) - (a.submittedAtMs || 0));
+      d.submissions = subs;
+      const users = d.users || [];
+      const isScript = d.source === 'script';
+      const weekAgo = Date.now() - 7 * 864e5;
+
+      document.getElementById('admin-updated').textContent =
+        `עודכן ${dateTime(d.generatedAt || Date.now())} · ${isScript ? 'נתונים מגיליון Google' : 'נתונים ממאגר הנתונים של העמוד'}`;
+
+      // ---- stats ----
+      const withReflection = subs.filter(r => String(r.reflection || '').trim()).length;
+      const pct = subs.length ? Math.round(withReflection / subs.length * 100) : 0;
+      const newUsers = isScript ? users.filter(u => u.createdAt >= weekAgo).length : 0;
+      const subsWeek = subs.filter(r => (r.submittedAtMs || 0) >= weekAgo).length;
+      const activeWeek = isScript
+        ? users.filter(u => u.lastLogin >= weekAgo).length
+        : new Set(subs.filter(r => (r.submittedAtMs || 0) >= weekAgo).map(r => r.teacher)).size;
+      const tiles = [
+        { icon: 'users', cls: '', num: users.length, label: isScript ? 'מורות רשומות' : 'מורות', delta: newUsers ? `+${newUsers} השבוע` : '' },
+        { icon: 'notebook-tabs', cls: 'is-teal', num: subs.length, label: 'תכנונים שמורים', delta: subsWeek ? `+${subsWeek} השבוע` : '' },
+        { icon: 'notebook-pen', cls: 'is-magenta', num: pct + '%', label: 'עם רפלקציה מהכיתה', delta: '' },
+        { icon: 'activity', cls: 'is-soft', num: activeWeek, label: isScript ? 'פעילות ב-7 ימים' : 'עדכנו ב-7 ימים', delta: '' }
+      ];
+      document.getElementById('admin-stats').innerHTML = tiles.map(t => `
+        <div class="bg-surface rounded-[20px] shadow-card border border-line/80 p-4 flex items-center gap-3">
+          <span class="gc-badge ${t.cls}"><i data-lucide="${t.icon}" class="w-5 h-5"></i></span>
+          <div class="min-w-0">
+            <div class="gc-stat-num text-ink">${esc(t.num)}</div>
+            <div class="text-sm text-muted leading-snug">${esc(t.label)}${t.delta ? ` <span class="inline-block text-[12px] font-semibold bg-emerald-50 text-emerald-700 px-2 rounded-full">${esc(t.delta)}</span>` : ''}</div>
+          </div>
+        </div>`).join('');
+
+      // ---- skills ----
+      const skillCounts = new Map(SKILLS.map(s => [s.title, 0]));
+      subs.forEach(r => String(r.skills || '').split(' + ').map(s => s.trim()).filter(Boolean)
+        .forEach(s => skillCounts.set(s, (skillCounts.get(s) || 0) + 1)));
+      document.getElementById('admin-skill-bars').innerHTML =
+        barRows([...skillCounts.entries()].sort((a, b) => b[1] - a[1]), 'עדיין אין תכנונים.');
+
+      // ---- work mode donut ----
+      const ai = subs.filter(r => String(r.workMode || '').includes('AI')).length;
+      const phys = subs.length - ai;
+      const a = subs.length ? Math.round(phys / subs.length * 100) : 0;
+      document.getElementById('admin-donut').innerHTML = `
+        <div class="gc-donut ${subs.length ? '' : 'is-empty'}" style="--a:${a}" data-total="${subs.length}" role="img" aria-label="כלי עזר פיזי ${phys}, משימה עם AI ${ai}"></div>
+        <ul class="space-y-2 text-sm">
+          <li class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-brand-royal"></span>כלי עזר פיזי · <strong>${phys}</strong></li>
+          <li class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-brand-sky"></span>משימה עם AI · <strong>${ai}</strong></li>
+        </ul>`;
+
+      // ---- grades ----
+      const gradeLabels = GRADES.map(g => g.label).concat(LEGACY_GRADES.map(g => g.label));
+      const gradeCounts = gradeLabels.map(l => [l, subs.filter(r => r.grade === l).length]);
+      document.getElementById('admin-grade-bars').innerHTML = barRows(gradeCounts, 'אין עדיין נתונים.');
+
+      // ---- teachers ----
+      const sentBy = {};
+      subs.forEach(r => { sentBy[r.teacher] = (sentBy[r.teacher] || 0) + 1; });
+      const tUsers = users.slice().sort((x, y) => (y.lastLogin || 0) - (x.lastLogin || 0));
+      const head = isScript
+        ? ['מורה', 'הצטרפה', 'כניסה אחרונה', 'כניסות', 'תכנונים', '']
+        : ['מורה', 'תכנון ראשון', 'עדכון אחרון', 'תכנונים'];
+      const fmt = (ms) => ms ? dateTime(ms) : '—';
+      document.getElementById('admin-teachers').innerHTML = `
+        <thead><tr class="text-muted text-[13px] border-b border-line">${head.map(h => `<th class="py-2 px-2 font-semibold">${h}</th>`).join('')}</tr></thead>
+        <tbody>${tUsers.length ? tUsers.map(u => isScript ? `
+          <tr class="border-b border-line/70">
+            <td data-l="מורה" class="py-2.5 px-2 font-semibold">${esc(u.name)}${u.hasCode === false ? ' <span class="text-[12px] font-normal bg-amber-50 text-amber-800 px-2 rounded-full">ממתינה לקוד חדש</span>' : ''}</td>
+            <td data-l="הצטרפה" class="py-2.5 px-2 whitespace-nowrap">${fmt(u.createdAt)}</td>
+            <td data-l="כניסה אחרונה" class="py-2.5 px-2 whitespace-nowrap">${fmt(u.lastLogin)}</td>
+            <td data-l="כניסות" class="py-2.5 px-2 tabular-nums">${u.loginCount || 0}</td>
+            <td data-l="תכנונים" class="py-2.5 px-2 tabular-nums">${u.plans || 0}</td>
+            <td data-l="" class="py-2.5 px-2 text-left"><button type="button" data-name="${esc(u.name)}" onclick="resetTeacherCode(this)" class="text-[13px] font-semibold text-brand-royal bg-brand-soft hover:bg-indigo-100 px-3 py-1.5 rounded-full cursor-pointer whitespace-nowrap">איפוס קוד</button></td>
+          </tr>` : `
+          <tr class="border-b border-line/70">
+            <td data-l="מורה" class="py-2.5 px-2 font-semibold">${esc(u.name)}</td>
+            <td data-l="תכנון ראשון" class="py-2.5 px-2 whitespace-nowrap">${fmt(u.createdAt)}</td>
+            <td data-l="עדכון אחרון" class="py-2.5 px-2 whitespace-nowrap">${fmt(u.lastLogin)}</td>
+            <td data-l="תכנונים" class="py-2.5 px-2 tabular-nums">${sentBy[u.name] || 0}</td>
+          </tr>`).join('') : `<tr><td colspan="${head.length}" class="py-6 text-center text-muted">עדיין אין מורות רשומות.</td></tr>`}</tbody>`;
+      document.getElementById('admin-teachers-note').textContent = isScript
+        ? 'איפוס קוד: בכניסה הבאה המורה תבחר קוד חדש, והעבודה שלה נשמרת.'
+        : 'המורות מזוהות לפי חשבון claude.ai שלהן.';
+
+      // ---- filters ----
+      const gSel = document.getElementById('admin-grade-filter');
+      const sSel = document.getElementById('admin-skill-filter');
+      const gVal = gSel.value, sVal = sSel.value;
+      const presentGrades = gradeLabels.filter(l => subs.some(r => r.grade === l));
+      gSel.innerHTML = '<option value="">כל הכיתות</option>' + presentGrades.map(l => `<option value="${esc(l)}">${esc(l)}</option>`).join('');
+      sSel.innerHTML = '<option value="">כל המיומנויות</option>' + SKILLS.map(s => `<option value="${esc(s.title)}">${esc(s.title)}</option>`).join('');
+      gSel.value = presentGrades.includes(gVal) ? gVal : '';
+      sSel.value = sVal;
+      renderAdminSubmissions();
+
+      // ---- activity ----
+      const panel = document.getElementById('admin-activity-panel');
+      const act = d.activity || [];
+      panel.classList.toggle('hidden', !isScript);
+      document.getElementById('admin-activity').innerHTML = act.length ? act.slice(0, 60).map(x => `
+        <li class="flex flex-wrap gap-x-2 border-b border-line/60 pb-1.5">
+          <span class="text-muted tabular-nums whitespace-nowrap">${fmt(x.time)}</span>
+          <strong>${esc(x.teacher || 'צוות')}</strong>
+          <span>${esc(x.action)}</span>
+          ${x.details ? `<span class="text-muted">· ${esc(x.details)}</span>` : ''}
+        </li>`).join('') : '<li class="text-muted">אין עדיין פעילות.</li>';
+      refreshIcons();
+    }
+
+    function renderAdminSubmissions() {
+      if (!adminData) return;
+      const q = document.getElementById('admin-search').value.trim().toLowerCase();
+      const g = document.getElementById('admin-grade-filter').value;
+      const s = document.getElementById('admin-skill-filter').value;
+      communityRows = adminData.submissions.filter(r =>
+        (!g || r.grade === g) &&
+        (!s || String(r.skills || '').includes(s)) &&
+        (!q || [r.teacher, r.topic, r.subject, r.scaffold, r.friction, r.reflection].some(v => String(v || '').toLowerCase().includes(q))));
+      const total = adminData.submissions.length;
+      document.getElementById('admin-sub-count').textContent = total
+        ? (communityRows.length === total ? `${total} תכנונים` : `${communityRows.length} מתוך ${total} תכנונים`)
+        : '';
+      const list = document.getElementById('admin-submissions');
+      if (!total) { list.innerHTML = '<p class="text-center py-6 text-muted">עדיין אין תכנונים שמורים.</p>'; return; }
+      if (!communityRows.length) { list.innerHTML = '<p class="text-center py-6 text-muted">אין תכנונים שמתאימים לסינון.</p>'; return; }
+      list.innerHTML = communityRows.map(r => `
+        <article class="border border-line rounded-2xl p-4 bg-white">
+          <div class="flex items-center justify-between gap-2 mb-1 flex-wrap">
+            <span class="text-[13px] font-semibold text-brand-royal bg-brand-soft px-2.5 py-0.5 rounded-full">${esc(r.teacher)} • ${esc(r.grade)} • ${esc(r.skills)}</span>
+            <span class="text-[13px] text-muted">${esc(r.submittedAt)}</span>
+          </div>
+          <h4 class="font-bold text-ink text-base">${esc(r.topic)}${r.subject ? ` <span class="font-normal text-muted">(${esc(r.subject)})</span>` : ''}</h4>
+          <p class="text-sm text-slate-600"><strong>כלי העזר:</strong> ${esc(r.scaffold)} · <strong>קושי:</strong> ${esc(r.friction)}</p>
+          ${r.reflection ? `<div class="text-sm bg-emerald-50 text-emerald-900 p-2.5 rounded-xl mt-2"><strong>מה ראיתי בכיתה:</strong> ${esc(r.reflection)}</div>` : '<p class="text-[13px] text-muted mt-1">רפלקציה טרם מולאה</p>'}
+          <details class="mt-2 text-sm">
+            <summary class="cursor-pointer text-brand-royal font-semibold py-1">הכרטיסייה המלאה</summary>
+            <div class="bg-slate-50 rounded-xl p-3 mt-1 space-y-1 text-slate-700">
+              <div><strong>🎯 מטרה:</strong> ${esc(r.goal)}</div>
+              <div><strong>👣 צעדים:</strong> ${esc(r.steps)}</div>
+              <div><strong>💬 תבנית:</strong> ${esc(r.starter)}</div>
+              <div><strong>✅ בדיקה עצמית:</strong> ${esc(r.check)}</div>
+              <div><strong>🧭 השאלה המנחה:</strong> ${esc(r.inquiryQuestion)}</div>
+            </div>
+          </details>
+        </article>`).join('');
+    }
+
+    async function resetTeacherCode(btn) {
+      const name = btn.dataset.name;
+      if (btn.dataset.confirm !== '1') {
+        btn.dataset.confirm = '1';
+        btn.textContent = `לאפס את הקוד של ${name}?`;
+        setTimeout(() => { if (btn.isConnected) { btn.dataset.confirm = ''; btn.textContent = 'איפוס קוד'; } }, 4000);
+        return;
+      }
+      btn.disabled = true;
+      btn.textContent = 'מאפסת…';
+      try {
+        await Sync.backend.adminResetCode(adminCode, name);
+        showToast(`הקוד של ${name} אופס. בכניסה הבאה היא תבחר קוד חדש`);
+        loadAdmin();
+      } catch (ex) {
+        btn.disabled = false;
+        btn.dataset.confirm = '';
+        btn.textContent = 'איפוס קוד';
+        showToast('האיפוס לא הצליח. נסי שוב');
+      }
+    }
+
+    function communityTable(sep) {
+      const cell = (v) => {
+        const s = String(v == null ? '' : v).replace(/\r?\n/g, ' ');
+        return sep === ',' ? `"${s.replace(/"/g, '""')}"` : s.replace(/\t/g, ' ');
+      };
+      return [COMMUNITY_COLS.map(c => cell(c[1])).join(sep)]
+        .concat(communityRows.map(r => COMMUNITY_COLS.map(c => cell(r[c[0]])).join(sep))).join('\n');
+    }
+    function downloadCommunityCsv() {
+      if (!communityRows.length) { showToast('אין עדיין נתונים להורדה'); return; }
+      const csv = '﻿' + communityTable(',');
+      saveFile('טבלת_הקהילה.csv', csv, communityTable('\t'));
+    }
+    function copyCommunityTsv() {
+      if (!communityRows.length) { showToast('אין עדיין נתונים להעתקה'); return; }
+      copyText(communityTable('\t'), 'הטבלה הועתקה — הדביקי בגיליון Google או Excel');
+    }
+
+    // ==================== CARD EXPORT ====================
+    function readyCardText() {
+      const { grade } = lessonContext();
+      const chosen = getChosen();
+      return [
+        `${chosen.title} (${grade.label} • ${draft.topic})`,
+        `🎯 מטרה: ${chosen.goal}`,
+        ...chosen.steps.map((s, i) => `${i + 1}. ${s}`),
+        `💬 עזר: ${chosen.starter}`,
+        `✅ בדיקה עצמית: ${chosen.check}`
+      ].join('\n');
+    }
+    function copyReadyCardText() { copyText(readyCardText(), 'הכרטיסייה הועתקה — מוכנה להדבקה או להקרנה!'); }
+
+    function downloadPrintableCard() {
+      const { grade } = lessonContext();
+      const chosen = getChosen();
+      if (!chosen) return;
+      const html = `<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(chosen.title)}</title>
+<style>
+body{font-family:Arial,'Heebo',sans-serif;max-width:720px;margin:32px auto;padding:0 20px;color:#1E293B;line-height:1.7}
+.card{border:2px solid #1E293B;border-radius:18px;padding:24px 28px}
+h1{font-size:28px;margin:0 0 4px;color:#4F46E5}
+.meta{color:#5B6B80;font-size:15px;margin-bottom:18px}
+.row{margin:14px 0;font-size:${grade.col === 'a' || grade.col === 'bc' ? '22px' : '19px'}}
+ol{margin:6px 24px 0 0;padding:0} li{margin:8px 0}
+.starter{border:1.5px dashed #4F46E5;border-radius:12px;padding:12px 16px;color:#4F46E5;font-weight:bold}
+.lines{margin-top:22px}.lines div{border-bottom:1px solid #94A3B8;height:38px}
+.check{margin-top:18px;font-size:19px}
+.box{display:inline-block;width:22px;height:22px;border:2px solid #1E293B;border-radius:4px;vertical-align:middle;margin-left:8px}
+</style></head><body>
+<div class="card">
+<h1>${esc(chosen.title)}</h1>
+<div class="meta">${esc(grade.label)}${draft.subject ? ' • ' + esc(draft.subject) : ''} • ${esc(draft.topic)}</div>
+<div class="row"><strong>🎯 המטרה שלי:</strong> ${esc(chosen.goal)}</div>
+<div class="row"><strong>👣 הצעדים שלי:</strong><ol>${chosen.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol></div>
+<div class="row"><strong>💬 עזר:</strong><div class="starter">${esc(chosen.starter)}</div></div>
+<div class="lines"><div></div><div></div><div></div></div>
+<div class="check"><span class="box"></span><strong>✅ בדיקה עצמית:</strong> ${esc(chosen.check)}</div>
+</div>
+<script>window.onload=function(){try{window.print()}catch(e){}}<\/script>
+</body></html>`;
+      const safeTopic = (draft.topic || 'כרטיסייה').replace(/[\\/:*?"<>|]+/g, '').replace(/\s+/g, '_').slice(0, 60);
+      saveFile(`כרטיסייה_${safeTopic}.html`, html, readyCardText());
+    }
+
+    function saveReflectionNotes() {
+      draft.reflection = document.getElementById('reflection-notes').value;
+      persistTeacherData();
+    }
+
+    function copyPrompt() { copyText(document.getElementById('generated-prompt').value, 'הפרומפט הועתק ללוח!'); }
+
+    function startNewInquiry() {
+      if (window.location.hash) history.replaceState(null, '', window.location.pathname + window.location.search);
+      draft = newDraft(draft.gradeId, draft.workMode);
+      document.getElementById('subject-input').value = '';
+      document.getElementById('topic-input').value = '';
+      document.getElementById('friction-input').value = '';
+      renderGrades();
+      renderSkills();
+      persistTeacherData();
+      goToStep(1);
+    }
+
+    // ==================== NOTEBOOK ====================
+    function openNotebookModal() {
+      document.getElementById('modal-teacher-name').textContent = currentTeacher;
+      const rec = getTeacherRecord(currentTeacher);
+      const list = document.getElementById('notebook-list');
+      if (!rec.entries.length) {
+        list.innerHTML = `<div class="text-center py-8 text-muted">עדיין לא נשמרו תכנונים עבור ${esc(currentTeacher)}.<br>תכנון נשמר כאן אוטומטית כשבוחרים כלי עזר בשלב 4.</div>`;
+      } else {
+        list.innerHTML = rec.entries.map(item => {
+          const ids = Array.isArray(item.skillIds) ? item.skillIds : (item.skillId ? [item.skillId] : []);
+          const skillsTitle = SKILLS.filter(s => ids.includes(s.id)).map(s => s.title).join(' + ');
+          const grade = getGrade(item.gradeId);
+          const chosen = (item.options && item.options[item.selectedOptionIndex]) || { title: '' };
+          return `
+            <div class="border border-line rounded-2xl p-4 bg-white">
+              <div class="flex items-center justify-between gap-2 mb-1 flex-wrap">
+                <span class="text-[13px] font-semibold text-brand-royal bg-brand-soft px-2.5 py-0.5 rounded-full">${esc(grade.label)} • ${esc(skillsTitle)}</span>
+                <span class="text-[13px] text-muted">${esc(item.updatedAt || '')}</span>
+              </div>
+              <h4 class="font-bold text-ink text-base mb-1">${esc(item.topic || 'ללא נושא')}</h4>
+              <p class="text-sm text-slate-600 mb-2"><strong>כלי העזר:</strong> ${esc(chosen.title)}</p>
+              ${item.reflection ? `<div class="text-sm bg-emerald-50 text-emerald-900 p-2.5 rounded-xl mb-2"><strong>מה ראיתי בכיתה:</strong> ${esc(item.reflection)}</div>` : ''}
+              <div class="flex items-center justify-end gap-2">
+                <button type="button" data-id="${esc(item.id)}" onclick="deleteNotebookEntry(this.dataset.id, this)" class="text-sm text-rose-600 hover:underline px-3 py-2 cursor-pointer">מחיקה</button>
+                <button type="button" data-id="${esc(item.id)}" onclick="loadNotebookEntry(this.dataset.id)" class="bg-brand-royal text-white text-sm font-semibold px-4 py-2 rounded-full cursor-pointer">פתיחה ועדכון</button>
+              </div>
+            </div>`;
+        }).join('');
+      }
+      document.getElementById('notebook-modal').classList.remove('hidden');
+      refreshIcons();
+    }
+    function closeNotebookModal() { document.getElementById('notebook-modal').classList.add('hidden'); }
+
+    function loadNotebookEntry(id) {
+      const found = getTeacherRecord(currentTeacher).entries.find(e => e.id === id);
+      if (!found) return;
+      draft = { ...newDraft(), ...clone(found) };
+      normalizeDraft();
+      document.getElementById('subject-input').value = draft.subject || '';
+      document.getElementById('topic-input').value = draft.topic || '';
+      document.getElementById('friction-input').value = draft.friction || '';
+      renderGrades();
+      renderSkills();
+      closeNotebookModal();
+      persistTeacherData();
+      goToStep(5);
+    }
+
+    function deleteNotebookEntry(id, btn) {
+      if (btn && btn.dataset.confirm !== '1') {
+        btn.dataset.confirm = '1';
+        btn.textContent = 'למחוק? לחצי שוב';
+        btn.classList.add('font-bold');
+        setTimeout(() => { if (btn.isConnected) { btn.dataset.confirm = ''; btn.textContent = 'מחיקה'; btn.classList.remove('font-bold'); } }, 3500);
+        return;
+      }
+      const rec = getTeacherRecord(currentTeacher);
+      rec.entries = rec.entries.filter(e => e.id !== id);
+      rec.deleted = Array.from(new Set([...rec.deleted, id])).slice(-500);
+      if (draft.id === id) { draft.id = 'inq_' + Date.now(); draft.submittedAt = null; rec.lastDraft = clone(draft); }
+      rec.updatedAt = Date.now();
+      writeLocalRecord(currentTeacher, rec);
+      updateNotebookBadge();
+      markDirty();
+      openNotebookModal();
+      showToast('התכנון נמחק');
+    }
+
+    function notebookText() {
+      const rec = getTeacherRecord(currentTeacher);
+      const lines = ['תכנוני התנסויות - קהילת ויצמן', `שם המורה: ${currentTeacher}`, '==========================================\n'];
+      rec.entries.forEach((item, idx) => {
+        const ids = Array.isArray(item.skillIds) ? item.skillIds : (item.skillId ? [item.skillId] : []);
+        const skillsTitle = SKILLS.filter(s => ids.includes(s.id)).map(s => s.title).join(' + ');
+        const grade = getGrade(item.gradeId);
+        const chosen = (item.options && item.options[item.selectedOptionIndex]) || { title: '', steps: [] };
+        lines.push(`${idx + 1}. ${item.topic} (${grade.label})${item.subject ? ' | ' + item.subject : ''} | מיומנות: ${skillsTitle}`);
+        lines.push(`   קושי בכיתה: ${item.friction || ''}`);
+        lines.push(`   כלי העזר שנבחר: ${chosen.title}`);
+        if (chosen.goal) lines.push(`   מטרה: ${chosen.goal}`);
+        (chosen.steps || []).forEach((s, i) => lines.push(`     ${i + 1}. ${s}`));
+        if (chosen.starter) lines.push(`   עזר: ${chosen.starter}`);
+        if (chosen.check) lines.push(`   בדיקה עצמית: ${chosen.check}`);
+        lines.push(`   מה ראיתי בכיתה: ${item.reflection || 'טרם מולא'}\n`);
+      });
+      return lines.join('\n');
+    }
+    function exportTeacherNotebook() {
+      const text = notebookText();
+      saveFile(`תכנוני_התנסויות_${currentTeacher.replace(/\s+/g, '_')}.txt`, text, text);
+    }
+    function copyTeacherNotebook() { copyText(notebookText(), 'כל התכנונים הועתקו ללוח'); }
+
+    // ==================== UI HELPERS ====================
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = msg;
+      toast.classList.remove('hidden');
+      requestAnimationFrame(() => toast.classList.remove('opacity-0'));
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0');
+        setTimeout(() => toast.classList.add('hidden'), 300);
+      }, 2800);
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { closeNotebookModal(); closeAdminModal(); }
+    });
+    ['notebook-modal', 'admin-modal'].forEach(id => {
+      document.getElementById(id).addEventListener('click', (e) => { if (e.target.id === id) e.currentTarget.classList.add('hidden'); });
+    });
+
+    if (document.readyState === 'loading') window.addEventListener('DOMContentLoaded', init);
+    else init();
+  </script>
+</body>
+</html>
